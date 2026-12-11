@@ -1,7 +1,7 @@
 # Gate F for Qwen3.5-9B: run C epoch 2 against base
 
 One B200 container in Halo's vLLM image, 15 minutes for both models, billed $1.85 (cap $2.90). The command is in
-[03_EVAL.md](../../plans/03_EVAL.md#gate-f-command-for-qwen35-9b). Both models: thinking off, the MedCalc sampling settings
+the docstring of [`general_skills_eval.py`](../../../scripts/training/modal/general_skills_eval.py). Both models: thinking off, the MedCalc sampling settings
 (temperature 1, top-p 0.95, top-k 20, presence penalty 1.5), one user message per item, seeds 1 to 3, a cap of 3,072 new
 tokens per reply (1,024 for BFCL). The tuned model is the adapter
 `qwen-medcalc/qwen-20261211T040438Z/explain/train/checkpoint-232` (rank 16) on `Qwen/Qwen3.5-9B`.
