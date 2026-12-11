@@ -5,41 +5,44 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
+- Track: ft-hf
+- Model: Qwen/Qwen3.5-9B
 - Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Best-use tracks: none
+- Team lead: @faulknerpearce
+- Branch of the public fork that holds the final code: master
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Qwen3.5-9B, thinking off, is fine-tuned with a rank-16 LoRA (Halo's `scripts/training/sft.py`, the recipe `examples/sft/qwen3_5/qwen3.5-9b-medcalc-nothink-lora.yaml`) on 3,590 rows. 2,090 rows are MedCalc-Bench Verified training notes of the risk and diagnosis calculators whose reply is the dataset's worked explanation and the answer JSON; 1,500 rows are the base model's own replies to oasst2, GSM8K and function-calling prompts that share no text with the general benchmarks, which keep its general behaviour. The rows are built by `scripts/before_training/medcalc` and `scripts/before_training/replay`; the eval is `scripts.environments.inference.medcalc_eval`.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Accuracy on 150 held-out MedCalc-Bench Verified risk and diagnosis notes, fraction right: 0.487 for base Qwen3.5-9B, 0.538 with the adapter, mean of 3 sampling seeds, thinking off, temperature 1.0, top-p 0.95, top-k 20, presence penalty 1.5, replies cut at 4,096 tokens, one B200; training seed 42.
+
+- 150 further notes outside the pinned draw, cap 2048: 0.429 to 0.520; cap 4096: 0.493 to 0.562.
+- Gate F, base to adapter: IFEval 81.50 to 79.67 (allowed drop 5.0), GSM8K 84.50 to 85.33 (8.0), GPQA Diamond 60.61 to 59.26 (3.02), BFCL simple and multiple 91.67 to 92.50 (3.0).
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python -m scripts.environments.inference.medcalc_eval --model aseryx-halo/qwen3.5-9b-medcalc --out_dir /tmp/rerun/ours --caps 2048 3072 4096
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+One GPU, measured on a B200, about 4 minutes. The repository name is a placeholder until the adapter is published; run the same command with `--model Qwen/Qwen3.5-9B` for the base model.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Qwen/Qwen3.5-9B, nsk7153/MedCalc-Bench-Verified, OpenAssistant/oasst2 (Apache-2.0), openai/gsm8k (MIT) and NousResearch/hermes-function-calling-v1 (Apache-2.0).
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+The gain is measured on held-out notes of one public set. On the further notes the 95% interval of the difference over items is -0.011 to +0.147, and the adapter was trained under one seed. On GPQA Diamond the 95% interval of the drop reaches 5.2 points, past its 3.0 allowance, so a drop of that size is not excluded by 198 items. It was not run on a laptop.
 
 ## Acknowledgment
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @faulknerpearce, 2026-12-01
+- Rules read and accepted by: @Taladhak, 2026-12-01
