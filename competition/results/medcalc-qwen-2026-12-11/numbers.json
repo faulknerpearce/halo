@@ -1,0 +1,2304 @@
+{
+ "resamples": 10000,
+ "bootstrap_seed": 20261211,
+ "comparisons": {
+  "runC-epoch2 vs base | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.52,
+   "accuracy_old": 0.4311,
+   "difference": 0.0889,
+   "bootstrap_95": [
+    0.0178,
+    0.16
+   ],
+   "bootstrap_share_above_zero": 0.9925,
+   "items_new_better": 49,
+   "items_old_better": 30,
+   "item_sign_test_p": 0.0422,
+   "pairs": 450,
+   "pairs_only_new_right": 100,
+   "pairs_only_old_right": 60,
+   "mcnemar_exact_p": 0.002
+  },
+  "runC-epoch2 vs base | cap 2048 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4694,
+   "accuracy_old": 0.3667,
+   "difference": 0.1028,
+   "bootstrap_95": [
+    0.025,
+    0.1778
+   ],
+   "bootstrap_share_above_zero": 0.9953,
+   "items_new_better": 40,
+   "items_old_better": 22,
+   "item_sign_test_p": 0.03,
+   "pairs": 360,
+   "pairs_only_new_right": 82,
+   "pairs_only_old_right": 45,
+   "mcnemar_exact_p": 0.0013
+  },
+  "runC-epoch2 vs base | cap 2048 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7222,
+   "accuracy_old": 0.6889,
+   "difference": 0.0333,
+   "bootstrap_95": [
+    -0.1333,
+    0.2
+   ],
+   "bootstrap_share_above_zero": 0.6407,
+   "items_new_better": 9,
+   "items_old_better": 8,
+   "item_sign_test_p": 1.0,
+   "pairs": 90,
+   "pairs_only_new_right": 18,
+   "pairs_only_old_right": 15,
+   "mcnemar_exact_p": 0.7283
+  },
+  "runC-epoch2 vs base | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.5467,
+   "accuracy_old": 0.4867,
+   "difference": 0.06,
+   "bootstrap_95": [
+    -0.0178,
+    0.1356
+   ],
+   "bootstrap_share_above_zero": 0.9356,
+   "items_new_better": 49,
+   "items_old_better": 40,
+   "item_sign_test_p": 0.3966,
+   "pairs": 450,
+   "pairs_only_new_right": 101,
+   "pairs_only_old_right": 74,
+   "mcnemar_exact_p": 0.0491
+  },
+  "runC-epoch2 vs base | cap 4096 | risk": {
+   "items": 120,
+   "accuracy_new": 0.5028,
+   "accuracy_old": 0.4194,
+   "difference": 0.0833,
+   "bootstrap_95": [
+    0.0,
+    0.1667
+   ],
+   "bootstrap_share_above_zero": 0.9738,
+   "items_new_better": 42,
+   "items_old_better": 31,
+   "item_sign_test_p": 0.2416,
+   "pairs": 360,
+   "pairs_only_new_right": 87,
+   "pairs_only_old_right": 57,
+   "mcnemar_exact_p": 0.0154
+  },
+  "runC-epoch2 vs base | cap 4096 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7222,
+   "accuracy_old": 0.7556,
+   "difference": -0.0333,
+   "bootstrap_95": [
+    -0.2,
+    0.1333
+   ],
+   "bootstrap_share_above_zero": 0.3256,
+   "items_new_better": 7,
+   "items_old_better": 9,
+   "item_sign_test_p": 0.8036,
+   "pairs": 90,
+   "pairs_only_new_right": 14,
+   "pairs_only_old_right": 17,
+   "mcnemar_exact_p": 0.7201
+  },
+  "run1-epoch2 vs base | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.4,
+   "accuracy_old": 0.4311,
+   "difference": -0.0311,
+   "bootstrap_95": [
+    -0.0756,
+    0.0133
+   ],
+   "bootstrap_share_above_zero": 0.0747,
+   "items_new_better": 21,
+   "items_old_better": 34,
+   "item_sign_test_p": 0.1048,
+   "pairs": 450,
+   "pairs_only_new_right": 41,
+   "pairs_only_old_right": 55,
+   "mcnemar_exact_p": 0.1843
+  },
+  "run1-epoch2 vs base | cap 2048 | risk": {
+   "items": 120,
+   "accuracy_new": 0.3333,
+   "accuracy_old": 0.3667,
+   "difference": -0.0333,
+   "bootstrap_95": [
+    -0.0833,
+    0.0167
+   ],
+   "bootstrap_share_above_zero": 0.0889,
+   "items_new_better": 17,
+   "items_old_better": 29,
+   "item_sign_test_p": 0.1038,
+   "pairs": 360,
+   "pairs_only_new_right": 36,
+   "pairs_only_old_right": 48,
+   "mcnemar_exact_p": 0.2299
+  },
+  "run1-epoch2 vs base | cap 2048 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.6667,
+   "accuracy_old": 0.6889,
+   "difference": -0.0222,
+   "bootstrap_95": [
+    -0.1111,
+    0.0667
+   ],
+   "bootstrap_share_above_zero": 0.3532,
+   "items_new_better": 4,
+   "items_old_better": 5,
+   "item_sign_test_p": 1.0,
+   "pairs": 90,
+   "pairs_only_new_right": 5,
+   "pairs_only_old_right": 7,
+   "mcnemar_exact_p": 0.7744
+  },
+  "run1-epoch2 vs base | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.46,
+   "accuracy_old": 0.4867,
+   "difference": -0.0267,
+   "bootstrap_95": [
+    -0.0756,
+    0.02
+   ],
+   "bootstrap_share_above_zero": 0.1302,
+   "items_new_better": 27,
+   "items_old_better": 36,
+   "item_sign_test_p": 0.3135,
+   "pairs": 450,
+   "pairs_only_new_right": 48,
+   "pairs_only_old_right": 60,
+   "mcnemar_exact_p": 0.2898
+  },
+  "run1-epoch2 vs base | cap 4096 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4028,
+   "accuracy_old": 0.4194,
+   "difference": -0.0167,
+   "bootstrap_95": [
+    -0.0722,
+    0.0389
+   ],
+   "bootstrap_share_above_zero": 0.2716,
+   "items_new_better": 25,
+   "items_old_better": 29,
+   "item_sign_test_p": 0.6835,
+   "pairs": 360,
+   "pairs_only_new_right": 46,
+   "pairs_only_old_right": 52,
+   "mcnemar_exact_p": 0.6137
+  },
+  "run1-epoch2 vs base | cap 4096 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.6889,
+   "accuracy_old": 0.7556,
+   "difference": -0.0667,
+   "bootstrap_95": [
+    -0.1444,
+    0.0
+   ],
+   "bootstrap_share_above_zero": 0.0206,
+   "items_new_better": 2,
+   "items_old_better": 7,
+   "item_sign_test_p": 0.1797,
+   "pairs": 90,
+   "pairs_only_new_right": 2,
+   "pairs_only_old_right": 8,
+   "mcnemar_exact_p": 0.1094
+  },
+  "runC-epoch2 vs run1-epoch2 | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.52,
+   "accuracy_old": 0.4,
+   "difference": 0.12,
+   "bootstrap_95": [
+    0.0533,
+    0.1867
+   ],
+   "bootstrap_share_above_zero": 0.9999,
+   "items_new_better": 55,
+   "items_old_better": 28,
+   "item_sign_test_p": 0.004,
+   "pairs": 450,
+   "pairs_only_new_right": 106,
+   "pairs_only_old_right": 52,
+   "mcnemar_exact_p": 0.0
+  },
+  "runC-epoch2 vs run1-epoch2 | cap 2048 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4694,
+   "accuracy_old": 0.3333,
+   "difference": 0.1361,
+   "bootstrap_95": [
+    0.0667,
+    0.2056
+   ],
+   "bootstrap_share_above_zero": 0.9999,
+   "items_new_better": 46,
+   "items_old_better": 21,
+   "item_sign_test_p": 0.0031,
+   "pairs": 360,
+   "pairs_only_new_right": 88,
+   "pairs_only_old_right": 39,
+   "mcnemar_exact_p": 0.0
+  },
+  "runC-epoch2 vs run1-epoch2 | cap 2048 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7222,
+   "accuracy_old": 0.6667,
+   "difference": 0.0556,
+   "bootstrap_95": [
+    -0.1111,
+    0.2222
+   ],
+   "bootstrap_share_above_zero": 0.7179,
+   "items_new_better": 9,
+   "items_old_better": 7,
+   "item_sign_test_p": 0.8036,
+   "pairs": 90,
+   "pairs_only_new_right": 18,
+   "pairs_only_old_right": 13,
+   "mcnemar_exact_p": 0.4731
+  },
+  "runC-epoch2 vs run1-epoch2 | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.5467,
+   "accuracy_old": 0.46,
+   "difference": 0.0867,
+   "bootstrap_95": [
+    0.0178,
+    0.1578
+   ],
+   "bootstrap_share_above_zero": 0.9928,
+   "items_new_better": 55,
+   "items_old_better": 39,
+   "item_sign_test_p": 0.1214,
+   "pairs": 450,
+   "pairs_only_new_right": 105,
+   "pairs_only_old_right": 66,
+   "mcnemar_exact_p": 0.0035
+  },
+  "runC-epoch2 vs run1-epoch2 | cap 4096 | risk": {
+   "items": 120,
+   "accuracy_new": 0.5028,
+   "accuracy_old": 0.4028,
+   "difference": 0.1,
+   "bootstrap_95": [
+    0.025,
+    0.175
+   ],
+   "bootstrap_share_above_zero": 0.9944,
+   "items_new_better": 47,
+   "items_old_better": 31,
+   "item_sign_test_p": 0.0888,
+   "pairs": 360,
+   "pairs_only_new_right": 89,
+   "pairs_only_old_right": 53,
+   "mcnemar_exact_p": 0.0032
+  },
+  "runC-epoch2 vs run1-epoch2 | cap 4096 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7222,
+   "accuracy_old": 0.6889,
+   "difference": 0.0333,
+   "bootstrap_95": [
+    -0.1444,
+    0.2111
+   ],
+   "bootstrap_share_above_zero": 0.6291,
+   "items_new_better": 8,
+   "items_old_better": 8,
+   "item_sign_test_p": 1.0,
+   "pairs": 90,
+   "pairs_only_new_right": 16,
+   "pairs_only_old_right": 13,
+   "mcnemar_exact_p": 0.7111
+  },
+  "runC-epoch2 vs wrong15-epoch2 | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.52,
+   "accuracy_old": 0.4689,
+   "difference": 0.0511,
+   "bootstrap_95": [
+    0.02,
+    0.0844
+   ],
+   "bootstrap_share_above_zero": 0.9992,
+   "items_new_better": 35,
+   "items_old_better": 15,
+   "item_sign_test_p": 0.0066,
+   "pairs": 450,
+   "pairs_only_new_right": 46,
+   "pairs_only_old_right": 23,
+   "mcnemar_exact_p": 0.0076
+  },
+  "runC-epoch2 vs wrong15-epoch2 | cap 2048 | CHA2DS2-VASc": {
+   "items": 10,
+   "accuracy_new": 0.3667,
+   "accuracy_old": 0.2667,
+   "difference": 0.1,
+   "bootstrap_95": [
+    0.0,
+    0.2
+   ],
+   "bootstrap_share_above_zero": 0.971,
+   "items_new_better": 3,
+   "items_old_better": 0,
+   "item_sign_test_p": 0.25,
+   "pairs": 30,
+   "pairs_only_new_right": 3,
+   "pairs_only_old_right": 0,
+   "mcnemar_exact_p": 0.25
+  },
+  "runC-epoch2 vs wrong15-epoch2 | cap 2048 | HEART": {
+   "items": 10,
+   "accuracy_new": 0.1667,
+   "accuracy_old": 0.2,
+   "difference": -0.0333,
+   "bootstrap_95": [
+    -0.1333,
+    0.0667
+   ],
+   "bootstrap_share_above_zero": 0.1839,
+   "items_new_better": 1,
+   "items_old_better": 2,
+   "item_sign_test_p": 1.0,
+   "pairs": 30,
+   "pairs_only_new_right": 1,
+   "pairs_only_old_right": 2,
+   "mcnemar_exact_p": 1.0
+  },
+  "runC-epoch2 vs wrong15-epoch2 | cap 2048 | SIRS": {
+   "items": 10,
+   "accuracy_new": 0.9667,
+   "accuracy_old": 0.8333,
+   "difference": 0.1333,
+   "bootstrap_95": [
+    0.0333,
+    0.2333
+   ],
+   "bootstrap_share_above_zero": 0.9938,
+   "items_new_better": 4,
+   "items_old_better": 0,
+   "item_sign_test_p": 0.125,
+   "pairs": 30,
+   "pairs_only_new_right": 4,
+   "pairs_only_old_right": 0,
+   "mcnemar_exact_p": 0.125
+  },
+  "runC-epoch2 vs wrong15-epoch2 | cap 2048 | Wells' Criteria for Pulmonary Embolism": {
+   "items": 10,
+   "accuracy_new": 0.5333,
+   "accuracy_old": 0.4667,
+   "difference": 0.0667,
+   "bootstrap_95": [
+    -0.1,
+    0.2
+   ],
+   "bootstrap_share_above_zero": 0.8395,
+   "items_new_better": 4,
+   "items_old_better": 2,
+   "item_sign_test_p": 0.6875,
+   "pairs": 30,
+   "pairs_only_new_right": 7,
+   "pairs_only_old_right": 5,
+   "mcnemar_exact_p": 0.7744
+  },
+  "runC-epoch2 vs wrong15-epoch2 | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.5467,
+   "accuracy_old": 0.4911,
+   "difference": 0.0556,
+   "bootstrap_95": [
+    0.0222,
+    0.0889
+   ],
+   "bootstrap_share_above_zero": 0.9995,
+   "items_new_better": 37,
+   "items_old_better": 16,
+   "item_sign_test_p": 0.0055,
+   "pairs": 450,
+   "pairs_only_new_right": 51,
+   "pairs_only_old_right": 26,
+   "mcnemar_exact_p": 0.0059
+  },
+  "runC-epoch2 vs wrong15-epoch2 | cap 4096 | CHA2DS2-VASc": {
+   "items": 10,
+   "accuracy_new": 0.3667,
+   "accuracy_old": 0.2667,
+   "difference": 0.1,
+   "bootstrap_95": [
+    0.0333,
+    0.2
+   ],
+   "bootstrap_share_above_zero": 0.9762,
+   "items_new_better": 3,
+   "items_old_better": 0,
+   "item_sign_test_p": 0.25,
+   "pairs": 30,
+   "pairs_only_new_right": 3,
+   "pairs_only_old_right": 0,
+   "mcnemar_exact_p": 0.25
+  },
+  "runC-epoch2 vs wrong15-epoch2 | cap 4096 | HEART": {
+   "items": 10,
+   "accuracy_new": 0.1667,
+   "accuracy_old": 0.2,
+   "difference": -0.0333,
+   "bootstrap_95": [
+    -0.1333,
+    0.0667
+   ],
+   "bootstrap_share_above_zero": 0.1861,
+   "items_new_better": 1,
+   "items_old_better": 2,
+   "item_sign_test_p": 1.0,
+   "pairs": 30,
+   "pairs_only_new_right": 1,
+   "pairs_only_old_right": 2,
+   "mcnemar_exact_p": 1.0
+  },
+  "runC-epoch2 vs wrong15-epoch2 | cap 4096 | SIRS": {
+   "items": 10,
+   "accuracy_new": 0.9667,
+   "accuracy_old": 0.8333,
+   "difference": 0.1333,
+   "bootstrap_95": [
+    0.0333,
+    0.2333
+   ],
+   "bootstrap_share_above_zero": 0.994,
+   "items_new_better": 4,
+   "items_old_better": 0,
+   "item_sign_test_p": 0.125,
+   "pairs": 30,
+   "pairs_only_new_right": 4,
+   "pairs_only_old_right": 0,
+   "mcnemar_exact_p": 0.125
+  },
+  "runC-epoch2 vs wrong15-epoch2 | cap 4096 | Wells' Criteria for Pulmonary Embolism": {
+   "items": 10,
+   "accuracy_new": 0.5333,
+   "accuracy_old": 0.4667,
+   "difference": 0.0667,
+   "bootstrap_95": [
+    -0.1,
+    0.2
+   ],
+   "bootstrap_share_above_zero": 0.8336,
+   "items_new_better": 4,
+   "items_old_better": 2,
+   "item_sign_test_p": 0.6875,
+   "pairs": 30,
+   "pairs_only_new_right": 7,
+   "pairs_only_old_right": 5,
+   "mcnemar_exact_p": 0.7744
+  },
+  "wrong15-epoch2 vs wrong30-epoch2 | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.4689,
+   "accuracy_old": 0.38,
+   "difference": 0.0889,
+   "bootstrap_95": [
+    0.0467,
+    0.1311
+   ],
+   "bootstrap_share_above_zero": 1.0,
+   "items_new_better": 51,
+   "items_old_better": 20,
+   "item_sign_test_p": 0.0003,
+   "pairs": 450,
+   "pairs_only_new_right": 65,
+   "pairs_only_old_right": 25,
+   "mcnemar_exact_p": 0.0
+  },
+  "wrong15-epoch2 vs wrong30-epoch2 | cap 2048 | CHA2DS2-VASc": {
+   "items": 10,
+   "accuracy_new": 0.2667,
+   "accuracy_old": 0.3,
+   "difference": -0.0333,
+   "bootstrap_95": [
+    -0.1667,
+    0.1
+   ],
+   "bootstrap_share_above_zero": 0.3803,
+   "items_new_better": 2,
+   "items_old_better": 3,
+   "item_sign_test_p": 1.0,
+   "pairs": 30,
+   "pairs_only_new_right": 2,
+   "pairs_only_old_right": 3,
+   "mcnemar_exact_p": 1.0
+  },
+  "wrong15-epoch2 vs wrong30-epoch2 | cap 2048 | HEART": {
+   "items": 10,
+   "accuracy_new": 0.2,
+   "accuracy_old": 0.1,
+   "difference": 0.1,
+   "bootstrap_95": [
+    0.0,
+    0.2
+   ],
+   "bootstrap_share_above_zero": 0.9722,
+   "items_new_better": 3,
+   "items_old_better": 0,
+   "item_sign_test_p": 0.25,
+   "pairs": 30,
+   "pairs_only_new_right": 3,
+   "pairs_only_old_right": 0,
+   "mcnemar_exact_p": 0.25
+  },
+  "wrong15-epoch2 vs wrong30-epoch2 | cap 2048 | SIRS": {
+   "items": 10,
+   "accuracy_new": 0.8333,
+   "accuracy_old": 0.6333,
+   "difference": 0.2,
+   "bootstrap_95": [
+    0.0333,
+    0.3667
+   ],
+   "bootstrap_share_above_zero": 0.9947,
+   "items_new_better": 4,
+   "items_old_better": 0,
+   "item_sign_test_p": 0.125,
+   "pairs": 30,
+   "pairs_only_new_right": 6,
+   "pairs_only_old_right": 0,
+   "mcnemar_exact_p": 0.0312
+  },
+  "wrong15-epoch2 vs wrong30-epoch2 | cap 2048 | Wells' Criteria for Pulmonary Embolism": {
+   "items": 10,
+   "accuracy_new": 0.4667,
+   "accuracy_old": 0.3,
+   "difference": 0.1667,
+   "bootstrap_95": [
+    0.0667,
+    0.2667
+   ],
+   "bootstrap_share_above_zero": 0.9986,
+   "items_new_better": 5,
+   "items_old_better": 0,
+   "item_sign_test_p": 0.0625,
+   "pairs": 30,
+   "pairs_only_new_right": 5,
+   "pairs_only_old_right": 0,
+   "mcnemar_exact_p": 0.0625
+  },
+  "wrong15-epoch2 vs wrong30-epoch2 | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.4911,
+   "accuracy_old": 0.3956,
+   "difference": 0.0956,
+   "bootstrap_95": [
+    0.0489,
+    0.1422
+   ],
+   "bootstrap_share_above_zero": 1.0,
+   "items_new_better": 55,
+   "items_old_better": 22,
+   "item_sign_test_p": 0.0002,
+   "pairs": 450,
+   "pairs_only_new_right": 71,
+   "pairs_only_old_right": 28,
+   "mcnemar_exact_p": 0.0
+  },
+  "wrong15-epoch2 vs wrong30-epoch2 | cap 4096 | CHA2DS2-VASc": {
+   "items": 10,
+   "accuracy_new": 0.2667,
+   "accuracy_old": 0.3,
+   "difference": -0.0333,
+   "bootstrap_95": [
+    -0.1667,
+    0.1
+   ],
+   "bootstrap_share_above_zero": 0.3613,
+   "items_new_better": 2,
+   "items_old_better": 3,
+   "item_sign_test_p": 1.0,
+   "pairs": 30,
+   "pairs_only_new_right": 2,
+   "pairs_only_old_right": 3,
+   "mcnemar_exact_p": 1.0
+  },
+  "wrong15-epoch2 vs wrong30-epoch2 | cap 4096 | HEART": {
+   "items": 10,
+   "accuracy_new": 0.2,
+   "accuracy_old": 0.1,
+   "difference": 0.1,
+   "bootstrap_95": [
+    0.0,
+    0.2
+   ],
+   "bootstrap_share_above_zero": 0.9713,
+   "items_new_better": 3,
+   "items_old_better": 0,
+   "item_sign_test_p": 0.25,
+   "pairs": 30,
+   "pairs_only_new_right": 3,
+   "pairs_only_old_right": 0,
+   "mcnemar_exact_p": 0.25
+  },
+  "wrong15-epoch2 vs wrong30-epoch2 | cap 4096 | SIRS": {
+   "items": 10,
+   "accuracy_new": 0.8333,
+   "accuracy_old": 0.6333,
+   "difference": 0.2,
+   "bootstrap_95": [
+    0.0333,
+    0.3667
+   ],
+   "bootstrap_share_above_zero": 0.994,
+   "items_new_better": 4,
+   "items_old_better": 0,
+   "item_sign_test_p": 0.125,
+   "pairs": 30,
+   "pairs_only_new_right": 6,
+   "pairs_only_old_right": 0,
+   "mcnemar_exact_p": 0.0312
+  },
+  "wrong15-epoch2 vs wrong30-epoch2 | cap 4096 | Wells' Criteria for Pulmonary Embolism": {
+   "items": 10,
+   "accuracy_new": 0.4667,
+   "accuracy_old": 0.3,
+   "difference": 0.1667,
+   "bootstrap_95": [
+    0.0667,
+    0.2667
+   ],
+   "bootstrap_share_above_zero": 0.9996,
+   "items_new_better": 5,
+   "items_old_better": 0,
+   "item_sign_test_p": 0.0625,
+   "pairs": 30,
+   "pairs_only_new_right": 5,
+   "pairs_only_old_right": 0,
+   "mcnemar_exact_p": 0.0625
+  },
+  "runC-epoch2 vs wrong30-epoch2 | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.52,
+   "accuracy_old": 0.38,
+   "difference": 0.14,
+   "bootstrap_95": [
+    0.0956,
+    0.1844
+   ],
+   "bootstrap_share_above_zero": 1.0,
+   "items_new_better": 57,
+   "items_old_better": 12,
+   "item_sign_test_p": 0.0,
+   "pairs": 450,
+   "pairs_only_new_right": 85,
+   "pairs_only_old_right": 22,
+   "mcnemar_exact_p": 0.0
+  },
+  "runC-epoch2 vs wrong30-epoch2 | cap 2048 | CHA2DS2-VASc": {
+   "items": 10,
+   "accuracy_new": 0.3667,
+   "accuracy_old": 0.3,
+   "difference": 0.0667,
+   "bootstrap_95": [
+    -0.0667,
+    0.2
+   ],
+   "bootstrap_share_above_zero": 0.8459,
+   "items_new_better": 3,
+   "items_old_better": 1,
+   "item_sign_test_p": 0.625,
+   "pairs": 30,
+   "pairs_only_new_right": 4,
+   "pairs_only_old_right": 2,
+   "mcnemar_exact_p": 0.6875
+  },
+  "runC-epoch2 vs wrong30-epoch2 | cap 2048 | HEART": {
+   "items": 10,
+   "accuracy_new": 0.1667,
+   "accuracy_old": 0.1,
+   "difference": 0.0667,
+   "bootstrap_95": [
+    -0.0667,
+    0.2
+   ],
+   "bootstrap_share_above_zero": 0.7856,
+   "items_new_better": 3,
+   "items_old_better": 1,
+   "item_sign_test_p": 0.625,
+   "pairs": 30,
+   "pairs_only_new_right": 3,
+   "pairs_only_old_right": 1,
+   "mcnemar_exact_p": 0.625
+  },
+  "runC-epoch2 vs wrong30-epoch2 | cap 2048 | SIRS": {
+   "items": 10,
+   "accuracy_new": 0.9667,
+   "accuracy_old": 0.6333,
+   "difference": 0.3333,
+   "bootstrap_95": [
+    0.1667,
+    0.5
+   ],
+   "bootstrap_share_above_zero": 1.0,
+   "items_new_better": 7,
+   "items_old_better": 0,
+   "item_sign_test_p": 0.0156,
+   "pairs": 30,
+   "pairs_only_new_right": 10,
+   "pairs_only_old_right": 0,
+   "mcnemar_exact_p": 0.002
+  },
+  "runC-epoch2 vs wrong30-epoch2 | cap 2048 | Wells' Criteria for Pulmonary Embolism": {
+   "items": 10,
+   "accuracy_new": 0.5333,
+   "accuracy_old": 0.3,
+   "difference": 0.2333,
+   "bootstrap_95": [
+    0.0667,
+    0.4
+   ],
+   "bootstrap_share_above_zero": 0.9991,
+   "items_new_better": 5,
+   "items_old_better": 0,
+   "item_sign_test_p": 0.0625,
+   "pairs": 30,
+   "pairs_only_new_right": 9,
+   "pairs_only_old_right": 2,
+   "mcnemar_exact_p": 0.0654
+  },
+  "runC-epoch2 vs wrong30-epoch2 | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.5467,
+   "accuracy_old": 0.3956,
+   "difference": 0.1511,
+   "bootstrap_95": [
+    0.1022,
+    0.1978
+   ],
+   "bootstrap_share_above_zero": 1.0,
+   "items_new_better": 63,
+   "items_old_better": 14,
+   "item_sign_test_p": 0.0,
+   "pairs": 450,
+   "pairs_only_new_right": 94,
+   "pairs_only_old_right": 26,
+   "mcnemar_exact_p": 0.0
+  },
+  "runC-epoch2 vs wrong30-epoch2 | cap 4096 | CHA2DS2-VASc": {
+   "items": 10,
+   "accuracy_new": 0.3667,
+   "accuracy_old": 0.3,
+   "difference": 0.0667,
+   "bootstrap_95": [
+    -0.0667,
+    0.2
+   ],
+   "bootstrap_share_above_zero": 0.8356,
+   "items_new_better": 3,
+   "items_old_better": 1,
+   "item_sign_test_p": 0.625,
+   "pairs": 30,
+   "pairs_only_new_right": 4,
+   "pairs_only_old_right": 2,
+   "mcnemar_exact_p": 0.6875
+  },
+  "runC-epoch2 vs wrong30-epoch2 | cap 4096 | HEART": {
+   "items": 10,
+   "accuracy_new": 0.1667,
+   "accuracy_old": 0.1,
+   "difference": 0.0667,
+   "bootstrap_95": [
+    -0.0667,
+    0.2
+   ],
+   "bootstrap_share_above_zero": 0.7929,
+   "items_new_better": 3,
+   "items_old_better": 1,
+   "item_sign_test_p": 0.625,
+   "pairs": 30,
+   "pairs_only_new_right": 3,
+   "pairs_only_old_right": 1,
+   "mcnemar_exact_p": 0.625
+  },
+  "runC-epoch2 vs wrong30-epoch2 | cap 4096 | SIRS": {
+   "items": 10,
+   "accuracy_new": 0.9667,
+   "accuracy_old": 0.6333,
+   "difference": 0.3333,
+   "bootstrap_95": [
+    0.1667,
+    0.5
+   ],
+   "bootstrap_share_above_zero": 1.0,
+   "items_new_better": 7,
+   "items_old_better": 0,
+   "item_sign_test_p": 0.0156,
+   "pairs": 30,
+   "pairs_only_new_right": 10,
+   "pairs_only_old_right": 0,
+   "mcnemar_exact_p": 0.002
+  },
+  "runC-epoch2 vs wrong30-epoch2 | cap 4096 | Wells' Criteria for Pulmonary Embolism": {
+   "items": 10,
+   "accuracy_new": 0.5333,
+   "accuracy_old": 0.3,
+   "difference": 0.2333,
+   "bootstrap_95": [
+    0.1,
+    0.4
+   ],
+   "bootstrap_share_above_zero": 0.9993,
+   "items_new_better": 5,
+   "items_old_better": 0,
+   "item_sign_test_p": 0.0625,
+   "pairs": 30,
+   "pairs_only_new_right": 9,
+   "pairs_only_old_right": 2,
+   "mcnemar_exact_p": 0.0654
+  },
+  "pooled training seeds 42 and 43 vs base | pinned | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.5022,
+   "accuracy_old": 0.4311,
+   "difference": 0.0711,
+   "bootstrap_95": [
+    0.0011,
+    0.14
+   ],
+   "bootstrap_share_above_zero": 0.977,
+   "items_new_better": 58,
+   "items_old_better": 37,
+   "item_sign_test_p": 0.0396
+  },
+  "training seed 43 vs base | pinned | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.4844,
+   "accuracy_old": 0.4311,
+   "difference": 0.0533,
+   "bootstrap_95": [
+    -0.02,
+    0.1267
+   ],
+   "bootstrap_share_above_zero": 0.9169,
+   "items_new_better": 51,
+   "items_old_better": 35,
+   "item_sign_test_p": 0.1052,
+   "pairs": 450,
+   "pairs_only_new_right": 92,
+   "pairs_only_old_right": 68,
+   "mcnemar_exact_p": 0.0687
+  },
+  "training seed 42 vs base | fresh | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.5444,
+   "accuracy_old": 0.4289,
+   "difference": 0.1156,
+   "bootstrap_95": [
+    0.0467,
+    0.1844
+   ],
+   "bootstrap_share_above_zero": 0.9996,
+   "items_new_better": 54,
+   "items_old_better": 29,
+   "item_sign_test_p": 0.008,
+   "pairs": 450,
+   "pairs_only_new_right": 104,
+   "pairs_only_old_right": 52,
+   "mcnemar_exact_p": 0.0
+  },
+  "training seed 42 vs base | pinned and fresh | cap 2048 | all": {
+   "items": 300,
+   "accuracy_new": 0.5322,
+   "accuracy_old": 0.43,
+   "difference": 0.1022,
+   "bootstrap_95": [
+    0.0544,
+    0.1511
+   ],
+   "bootstrap_share_above_zero": 0.9999,
+   "items_new_better": 103,
+   "items_old_better": 59,
+   "item_sign_test_p": 0.0007,
+   "pairs": 900,
+   "pairs_only_new_right": 204,
+   "pairs_only_old_right": 112,
+   "mcnemar_exact_p": 0.0
+  },
+  "pooled training seeds 42 and 43 vs base | pinned | cap 2048 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4528,
+   "accuracy_old": 0.3667,
+   "difference": 0.0861,
+   "bootstrap_95": [
+    0.0111,
+    0.1625
+   ],
+   "bootstrap_share_above_zero": 0.9896,
+   "items_new_better": 48,
+   "items_old_better": 28,
+   "item_sign_test_p": 0.0286
+  },
+  "training seed 43 vs base | pinned | cap 2048 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4361,
+   "accuracy_old": 0.3667,
+   "difference": 0.0694,
+   "bootstrap_95": [
+    -0.0083,
+    0.15
+   ],
+   "bootstrap_share_above_zero": 0.9575,
+   "items_new_better": 41,
+   "items_old_better": 28,
+   "item_sign_test_p": 0.148,
+   "pairs": 360,
+   "pairs_only_new_right": 73,
+   "pairs_only_old_right": 48,
+   "mcnemar_exact_p": 0.0287
+  },
+  "training seed 42 vs base | fresh | cap 2048 | risk": {
+   "items": 120,
+   "accuracy_new": 0.5056,
+   "accuracy_old": 0.375,
+   "difference": 0.1306,
+   "bootstrap_95": [
+    0.0556,
+    0.2083
+   ],
+   "bootstrap_share_above_zero": 0.9996,
+   "items_new_better": 47,
+   "items_old_better": 24,
+   "item_sign_test_p": 0.0086,
+   "pairs": 360,
+   "pairs_only_new_right": 90,
+   "pairs_only_old_right": 43,
+   "mcnemar_exact_p": 0.0001
+  },
+  "training seed 42 vs base | pinned and fresh | cap 2048 | risk": {
+   "items": 240,
+   "accuracy_new": 0.4875,
+   "accuracy_old": 0.3708,
+   "difference": 0.1167,
+   "bootstrap_95": [
+    0.0625,
+    0.1708
+   ],
+   "bootstrap_share_above_zero": 1.0,
+   "items_new_better": 87,
+   "items_old_better": 46,
+   "item_sign_test_p": 0.0005,
+   "pairs": 720,
+   "pairs_only_new_right": 172,
+   "pairs_only_old_right": 88,
+   "mcnemar_exact_p": 0.0
+  },
+  "pooled training seeds 42 and 43 vs base | pinned | cap 2048 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7,
+   "accuracy_old": 0.6889,
+   "difference": 0.0111,
+   "bootstrap_95": [
+    -0.1611,
+    0.1833
+   ],
+   "bootstrap_share_above_zero": 0.5565,
+   "items_new_better": 10,
+   "items_old_better": 9,
+   "item_sign_test_p": 1.0
+  },
+  "training seed 43 vs base | pinned | cap 2048 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.6778,
+   "accuracy_old": 0.6889,
+   "difference": -0.0111,
+   "bootstrap_95": [
+    -0.2,
+    0.1667
+   ],
+   "bootstrap_share_above_zero": 0.4565,
+   "items_new_better": 10,
+   "items_old_better": 7,
+   "item_sign_test_p": 0.6291,
+   "pairs": 90,
+   "pairs_only_new_right": 19,
+   "pairs_only_old_right": 20,
+   "mcnemar_exact_p": 1.0
+  },
+  "training seed 42 vs base | fresh | cap 2048 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7,
+   "accuracy_old": 0.6444,
+   "difference": 0.0556,
+   "bootstrap_95": [
+    -0.0889,
+    0.2
+   ],
+   "bootstrap_share_above_zero": 0.7387,
+   "items_new_better": 7,
+   "items_old_better": 5,
+   "item_sign_test_p": 0.7744,
+   "pairs": 90,
+   "pairs_only_new_right": 14,
+   "pairs_only_old_right": 9,
+   "mcnemar_exact_p": 0.4049
+  },
+  "training seed 42 vs base | pinned and fresh | cap 2048 | diagnosis": {
+   "items": 60,
+   "accuracy_new": 0.7111,
+   "accuracy_old": 0.6667,
+   "difference": 0.0444,
+   "bootstrap_95": [
+    -0.0667,
+    0.1556
+   ],
+   "bootstrap_share_above_zero": 0.7792,
+   "items_new_better": 16,
+   "items_old_better": 13,
+   "item_sign_test_p": 0.7111,
+   "pairs": 180,
+   "pairs_only_new_right": 32,
+   "pairs_only_old_right": 24,
+   "mcnemar_exact_p": 0.3497
+  },
+  "clean training seed 43 over wrong15 | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.4844,
+   "accuracy_old": 0.4689,
+   "difference": 0.0156,
+   "bootstrap_95": [
+    -0.0289,
+    0.06
+   ],
+   "bootstrap_share_above_zero": 0.7711,
+   "items_new_better": 39,
+   "items_old_better": 29,
+   "item_sign_test_p": 0.275,
+   "pairs": 450,
+   "pairs_only_new_right": 52,
+   "pairs_only_old_right": 45,
+   "mcnemar_exact_p": 0.5426
+  },
+  "clean pooled over wrong15 | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.5022,
+   "accuracy_old": 0.4689,
+   "difference": 0.0333,
+   "bootstrap_95": [
+    0.0,
+    0.0678
+   ],
+   "bootstrap_share_above_zero": 0.9758,
+   "items_new_better": 45,
+   "items_old_better": 33,
+   "item_sign_test_p": 0.2127
+  },
+  "pooled training seeds 42 and 43 vs base | pinned | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.53,
+   "accuracy_old": 0.4867,
+   "difference": 0.0433,
+   "bootstrap_95": [
+    -0.03,
+    0.1167
+   ],
+   "bootstrap_share_above_zero": 0.877,
+   "items_new_better": 58,
+   "items_old_better": 45,
+   "item_sign_test_p": 0.2369
+  },
+  "training seed 43 vs base | pinned | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.5133,
+   "accuracy_old": 0.4867,
+   "difference": 0.0267,
+   "bootstrap_95": [
+    -0.0489,
+    0.1022
+   ],
+   "bootstrap_share_above_zero": 0.7475,
+   "items_new_better": 51,
+   "items_old_better": 42,
+   "item_sign_test_p": 0.4069,
+   "pairs": 450,
+   "pairs_only_new_right": 96,
+   "pairs_only_old_right": 84,
+   "mcnemar_exact_p": 0.4124
+  },
+  "training seed 42 vs base | fresh | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.58,
+   "accuracy_old": 0.4933,
+   "difference": 0.0867,
+   "bootstrap_95": [
+    0.02,
+    0.1556
+   ],
+   "bootstrap_share_above_zero": 0.9933,
+   "items_new_better": 48,
+   "items_old_better": 35,
+   "item_sign_test_p": 0.1875,
+   "pairs": 450,
+   "pairs_only_new_right": 100,
+   "pairs_only_old_right": 61,
+   "mcnemar_exact_p": 0.0026
+  },
+  "training seed 42 vs base | pinned and fresh | cap 4096 | all": {
+   "items": 300,
+   "accuracy_new": 0.5633,
+   "accuracy_old": 0.49,
+   "difference": 0.0733,
+   "bootstrap_95": [
+    0.0222,
+    0.1244
+   ],
+   "bootstrap_share_above_zero": 0.9981,
+   "items_new_better": 97,
+   "items_old_better": 75,
+   "item_sign_test_p": 0.1091,
+   "pairs": 900,
+   "pairs_only_new_right": 201,
+   "pairs_only_old_right": 135,
+   "mcnemar_exact_p": 0.0004
+  },
+  "pooled training seeds 42 and 43 vs base | pinned | cap 4096 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4875,
+   "accuracy_old": 0.4194,
+   "difference": 0.0681,
+   "bootstrap_95": [
+    -0.0153,
+    0.15
+   ],
+   "bootstrap_share_above_zero": 0.947,
+   "items_new_better": 50,
+   "items_old_better": 36,
+   "item_sign_test_p": 0.1606
+  },
+  "training seed 43 vs base | pinned | cap 4096 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4722,
+   "accuracy_old": 0.4194,
+   "difference": 0.0528,
+   "bootstrap_95": [
+    -0.0306,
+    0.1361
+   ],
+   "bootstrap_share_above_zero": 0.8848,
+   "items_new_better": 43,
+   "items_old_better": 34,
+   "item_sign_test_p": 0.362,
+   "pairs": 360,
+   "pairs_only_new_right": 82,
+   "pairs_only_old_right": 63,
+   "mcnemar_exact_p": 0.1347
+  },
+  "training seed 42 vs base | fresh | cap 4096 | risk": {
+   "items": 120,
+   "accuracy_new": 0.55,
+   "accuracy_old": 0.4417,
+   "difference": 0.1083,
+   "bootstrap_95": [
+    0.0278,
+    0.1889
+   ],
+   "bootstrap_share_above_zero": 0.9965,
+   "items_new_better": 43,
+   "items_old_better": 29,
+   "item_sign_test_p": 0.1249,
+   "pairs": 360,
+   "pairs_only_new_right": 89,
+   "pairs_only_old_right": 50,
+   "mcnemar_exact_p": 0.0012
+  },
+  "training seed 42 vs base | pinned and fresh | cap 4096 | risk": {
+   "items": 240,
+   "accuracy_new": 0.5264,
+   "accuracy_old": 0.4306,
+   "difference": 0.0958,
+   "bootstrap_95": [
+    0.0403,
+    0.1542
+   ],
+   "bootstrap_share_above_zero": 0.9997,
+   "items_new_better": 85,
+   "items_old_better": 60,
+   "item_sign_test_p": 0.0459,
+   "pairs": 720,
+   "pairs_only_new_right": 176,
+   "pairs_only_old_right": 107,
+   "mcnemar_exact_p": 0.0
+  },
+  "pooled training seeds 42 and 43 vs base | pinned | cap 4096 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7,
+   "accuracy_old": 0.7556,
+   "difference": -0.0556,
+   "bootstrap_95": [
+    -0.2167,
+    0.1056
+   ],
+   "bootstrap_share_above_zero": 0.2422,
+   "items_new_better": 8,
+   "items_old_better": 9,
+   "item_sign_test_p": 1.0
+  },
+  "training seed 43 vs base | pinned | cap 4096 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.6778,
+   "accuracy_old": 0.7556,
+   "difference": -0.0778,
+   "bootstrap_95": [
+    -0.2556,
+    0.0889
+   ],
+   "bootstrap_share_above_zero": 0.1666,
+   "items_new_better": 8,
+   "items_old_better": 8,
+   "item_sign_test_p": 1.0,
+   "pairs": 90,
+   "pairs_only_new_right": 14,
+   "pairs_only_old_right": 21,
+   "mcnemar_exact_p": 0.3105
+  },
+  "training seed 42 vs base | fresh | cap 4096 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7,
+   "accuracy_old": 0.7,
+   "difference": 0.0,
+   "bootstrap_95": [
+    -0.1333,
+    0.1333
+   ],
+   "bootstrap_share_above_zero": 0.4757,
+   "items_new_better": 5,
+   "items_old_better": 6,
+   "item_sign_test_p": 1.0,
+   "pairs": 90,
+   "pairs_only_new_right": 11,
+   "pairs_only_old_right": 11,
+   "mcnemar_exact_p": 1.0
+  },
+  "training seed 42 vs base | pinned and fresh | cap 4096 | diagnosis": {
+   "items": 60,
+   "accuracy_new": 0.7111,
+   "accuracy_old": 0.7278,
+   "difference": -0.0167,
+   "bootstrap_95": [
+    -0.1222,
+    0.0889
+   ],
+   "bootstrap_share_above_zero": 0.352,
+   "items_new_better": 12,
+   "items_old_better": 15,
+   "item_sign_test_p": 0.7011,
+   "pairs": 180,
+   "pairs_only_new_right": 25,
+   "pairs_only_old_right": 28,
+   "mcnemar_exact_p": 0.7838
+  },
+  "clean training seed 43 over wrong15 | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.5133,
+   "accuracy_old": 0.4911,
+   "difference": 0.0222,
+   "bootstrap_95": [
+    -0.0244,
+    0.0689
+   ],
+   "bootstrap_share_above_zero": 0.837,
+   "items_new_better": 43,
+   "items_old_better": 30,
+   "item_sign_test_p": 0.1597,
+   "pairs": 450,
+   "pairs_only_new_right": 56,
+   "pairs_only_old_right": 46,
+   "mcnemar_exact_p": 0.3729
+  },
+  "clean pooled over wrong15 | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.53,
+   "accuracy_old": 0.4911,
+   "difference": 0.0389,
+   "bootstrap_95": [
+    0.0044,
+    0.0744
+   ],
+   "bootstrap_share_above_zero": 0.9868,
+   "items_new_better": 50,
+   "items_old_better": 35,
+   "item_sign_test_p": 0.1284
+  },
+  "pooled training seeds 42 and 43 vs base | fresh | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.53,
+   "accuracy_old": 0.4289,
+   "difference": 0.1011,
+   "bootstrap_95": [
+    0.0378,
+    0.1667
+   ],
+   "bootstrap_share_above_zero": 0.999,
+   "items_new_better": 59,
+   "items_old_better": 36,
+   "item_sign_test_p": 0.0235
+  },
+  "training seed 43 vs base | fresh | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.5156,
+   "accuracy_old": 0.4289,
+   "difference": 0.0867,
+   "bootstrap_95": [
+    0.02,
+    0.1533
+   ],
+   "bootstrap_share_above_zero": 0.9935,
+   "items_new_better": 51,
+   "items_old_better": 30,
+   "item_sign_test_p": 0.0257,
+   "pairs": 450,
+   "pairs_only_new_right": 99,
+   "pairs_only_old_right": 60,
+   "mcnemar_exact_p": 0.0025
+  },
+  "pooled training seeds 42 and 43 vs base | pinned and fresh | cap 2048 | all": {
+   "items": 300,
+   "accuracy_new": 0.5161,
+   "accuracy_old": 0.43,
+   "difference": 0.0861,
+   "bootstrap_95": [
+    0.0406,
+    0.1322
+   ],
+   "bootstrap_share_above_zero": 0.9998,
+   "items_new_better": 117,
+   "items_old_better": 73,
+   "item_sign_test_p": 0.0017
+  },
+  "training seed 43 vs base | pinned and fresh | cap 2048 | all": {
+   "items": 300,
+   "accuracy_new": 0.5,
+   "accuracy_old": 0.43,
+   "difference": 0.07,
+   "bootstrap_95": [
+    0.0189,
+    0.1211
+   ],
+   "bootstrap_share_above_zero": 0.9955,
+   "items_new_better": 102,
+   "items_old_better": 65,
+   "item_sign_test_p": 0.0052,
+   "pairs": 900,
+   "pairs_only_new_right": 191,
+   "pairs_only_old_right": 128,
+   "mcnemar_exact_p": 0.0005
+  },
+  "pooled training seeds 42 and 43 vs base | fresh | cap 2048 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4764,
+   "accuracy_old": 0.375,
+   "difference": 0.1014,
+   "bootstrap_95": [
+    0.0306,
+    0.175
+   ],
+   "bootstrap_share_above_zero": 0.997,
+   "items_new_better": 50,
+   "items_old_better": 32,
+   "item_sign_test_p": 0.0598
+  },
+  "training seed 43 vs base | fresh | cap 2048 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4472,
+   "accuracy_old": 0.375,
+   "difference": 0.0722,
+   "bootstrap_95": [
+    -0.0056,
+    0.15
+   ],
+   "bootstrap_share_above_zero": 0.9629,
+   "items_new_better": 42,
+   "items_old_better": 29,
+   "item_sign_test_p": 0.1539,
+   "pairs": 360,
+   "pairs_only_new_right": 82,
+   "pairs_only_old_right": 56,
+   "mcnemar_exact_p": 0.0329
+  },
+  "pooled training seeds 42 and 43 vs base | pinned and fresh | cap 2048 | risk": {
+   "items": 240,
+   "accuracy_new": 0.4646,
+   "accuracy_old": 0.3708,
+   "difference": 0.0938,
+   "bootstrap_95": [
+    0.0403,
+    0.1458
+   ],
+   "bootstrap_share_above_zero": 0.9996,
+   "items_new_better": 98,
+   "items_old_better": 60,
+   "item_sign_test_p": 0.0031
+  },
+  "training seed 43 vs base | pinned and fresh | cap 2048 | risk": {
+   "items": 240,
+   "accuracy_new": 0.4417,
+   "accuracy_old": 0.3708,
+   "difference": 0.0708,
+   "bootstrap_95": [
+    0.0153,
+    0.1278
+   ],
+   "bootstrap_share_above_zero": 0.9921,
+   "items_new_better": 83,
+   "items_old_better": 57,
+   "item_sign_test_p": 0.0342,
+   "pairs": 720,
+   "pairs_only_new_right": 155,
+   "pairs_only_old_right": 104,
+   "mcnemar_exact_p": 0.0018
+  },
+  "pooled training seeds 42 and 43 vs base | fresh | cap 2048 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7444,
+   "accuracy_old": 0.6444,
+   "difference": 0.1,
+   "bootstrap_95": [
+    -0.0278,
+    0.2333
+   ],
+   "bootstrap_share_above_zero": 0.9344,
+   "items_new_better": 9,
+   "items_old_better": 4,
+   "item_sign_test_p": 0.2668
+  },
+  "training seed 43 vs base | fresh | cap 2048 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7889,
+   "accuracy_old": 0.6444,
+   "difference": 0.1444,
+   "bootstrap_95": [
+    0.0333,
+    0.2667
+   ],
+   "bootstrap_share_above_zero": 0.9915,
+   "items_new_better": 9,
+   "items_old_better": 1,
+   "item_sign_test_p": 0.0215,
+   "pairs": 90,
+   "pairs_only_new_right": 17,
+   "pairs_only_old_right": 4,
+   "mcnemar_exact_p": 0.0072
+  },
+  "pooled training seeds 42 and 43 vs base | pinned and fresh | cap 2048 | diagnosis": {
+   "items": 60,
+   "accuracy_new": 0.7222,
+   "accuracy_old": 0.6667,
+   "difference": 0.0556,
+   "bootstrap_95": [
+    -0.0556,
+    0.1639
+   ],
+   "bootstrap_share_above_zero": 0.8352,
+   "items_new_better": 19,
+   "items_old_better": 13,
+   "item_sign_test_p": 0.3771
+  },
+  "training seed 43 vs base | pinned and fresh | cap 2048 | diagnosis": {
+   "items": 60,
+   "accuracy_new": 0.7333,
+   "accuracy_old": 0.6667,
+   "difference": 0.0667,
+   "bootstrap_95": [
+    -0.0444,
+    0.1778
+   ],
+   "bootstrap_share_above_zero": 0.8751,
+   "items_new_better": 19,
+   "items_old_better": 8,
+   "item_sign_test_p": 0.0522,
+   "pairs": 180,
+   "pairs_only_new_right": 36,
+   "pairs_only_old_right": 24,
+   "mcnemar_exact_p": 0.155
+  },
+  "pooled training seeds 42 and 43 vs base | fresh | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.5656,
+   "accuracy_old": 0.4933,
+   "difference": 0.0722,
+   "bootstrap_95": [
+    0.0078,
+    0.1378
+   ],
+   "bootstrap_share_above_zero": 0.9861,
+   "items_new_better": 56,
+   "items_old_better": 43,
+   "item_sign_test_p": 0.2276
+  },
+  "training seed 43 vs base | fresh | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.5511,
+   "accuracy_old": 0.4933,
+   "difference": 0.0578,
+   "bootstrap_95": [
+    -0.0111,
+    0.1267
+   ],
+   "bootstrap_share_above_zero": 0.9481,
+   "items_new_better": 47,
+   "items_old_better": 35,
+   "item_sign_test_p": 0.2242,
+   "pairs": 450,
+   "pairs_only_new_right": 97,
+   "pairs_only_old_right": 71,
+   "mcnemar_exact_p": 0.0534
+  },
+  "pooled training seeds 42 and 43 vs base | pinned and fresh | cap 4096 | all": {
+   "items": 300,
+   "accuracy_new": 0.5478,
+   "accuracy_old": 0.49,
+   "difference": 0.0578,
+   "bootstrap_95": [
+    0.0089,
+    0.1067
+   ],
+   "bootstrap_share_above_zero": 0.9914,
+   "items_new_better": 114,
+   "items_old_better": 88,
+   "item_sign_test_p": 0.0783
+  },
+  "training seed 43 vs base | pinned and fresh | cap 4096 | all": {
+   "items": 300,
+   "accuracy_new": 0.5322,
+   "accuracy_old": 0.49,
+   "difference": 0.0422,
+   "bootstrap_95": [
+    -0.0089,
+    0.0933
+   ],
+   "bootstrap_share_above_zero": 0.9448,
+   "items_new_better": 98,
+   "items_old_better": 77,
+   "item_sign_test_p": 0.1303,
+   "pairs": 900,
+   "pairs_only_new_right": 193,
+   "pairs_only_old_right": 155,
+   "mcnemar_exact_p": 0.0472
+  },
+  "pooled training seeds 42 and 43 vs base | fresh | cap 4096 | risk": {
+   "items": 120,
+   "accuracy_new": 0.5208,
+   "accuracy_old": 0.4417,
+   "difference": 0.0792,
+   "bootstrap_95": [
+    0.0042,
+    0.1514
+   ],
+   "bootstrap_share_above_zero": 0.9808,
+   "items_new_better": 50,
+   "items_old_better": 38,
+   "item_sign_test_p": 0.2408
+  },
+  "training seed 43 vs base | fresh | cap 4096 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4917,
+   "accuracy_old": 0.4417,
+   "difference": 0.05,
+   "bootstrap_95": [
+    -0.0333,
+    0.1306
+   ],
+   "bootstrap_share_above_zero": 0.8796,
+   "items_new_better": 41,
+   "items_old_better": 34,
+   "item_sign_test_p": 0.4887,
+   "pairs": 360,
+   "pairs_only_new_right": 83,
+   "pairs_only_old_right": 65,
+   "mcnemar_exact_p": 0.1621
+  },
+  "pooled training seeds 42 and 43 vs base | pinned and fresh | cap 4096 | risk": {
+   "items": 240,
+   "accuracy_new": 0.5042,
+   "accuracy_old": 0.4306,
+   "difference": 0.0736,
+   "bootstrap_95": [
+    0.0181,
+    0.1299
+   ],
+   "bootstrap_share_above_zero": 0.9958,
+   "items_new_better": 100,
+   "items_old_better": 74,
+   "item_sign_test_p": 0.0577
+  },
+  "training seed 43 vs base | pinned and fresh | cap 4096 | risk": {
+   "items": 240,
+   "accuracy_new": 0.4819,
+   "accuracy_old": 0.4306,
+   "difference": 0.0514,
+   "bootstrap_95": [
+    -0.0083,
+    0.1083
+   ],
+   "bootstrap_share_above_zero": 0.9527,
+   "items_new_better": 84,
+   "items_old_better": 68,
+   "item_sign_test_p": 0.2236,
+   "pairs": 720,
+   "pairs_only_new_right": 165,
+   "pairs_only_old_right": 128,
+   "mcnemar_exact_p": 0.0353
+  },
+  "pooled training seeds 42 and 43 vs base | fresh | cap 4096 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7444,
+   "accuracy_old": 0.7,
+   "difference": 0.0444,
+   "bootstrap_95": [
+    -0.0667,
+    0.1667
+   ],
+   "bootstrap_share_above_zero": 0.7794,
+   "items_new_better": 6,
+   "items_old_better": 5,
+   "item_sign_test_p": 1.0
+  },
+  "training seed 43 vs base | fresh | cap 4096 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7889,
+   "accuracy_old": 0.7,
+   "difference": 0.0889,
+   "bootstrap_95": [
+    -0.0111,
+    0.2
+   ],
+   "bootstrap_share_above_zero": 0.9515,
+   "items_new_better": 6,
+   "items_old_better": 1,
+   "item_sign_test_p": 0.125,
+   "pairs": 90,
+   "pairs_only_new_right": 14,
+   "pairs_only_old_right": 6,
+   "mcnemar_exact_p": 0.1153
+  },
+  "pooled training seeds 42 and 43 vs base | pinned and fresh | cap 4096 | diagnosis": {
+   "items": 60,
+   "accuracy_new": 0.7222,
+   "accuracy_old": 0.7278,
+   "difference": -0.0056,
+   "bootstrap_95": [
+    -0.1056,
+    0.0944
+   ],
+   "bootstrap_share_above_zero": 0.4505,
+   "items_new_better": 14,
+   "items_old_better": 14,
+   "item_sign_test_p": 1.0
+  },
+  "training seed 43 vs base | pinned and fresh | cap 4096 | diagnosis": {
+   "items": 60,
+   "accuracy_new": 0.7333,
+   "accuracy_old": 0.7278,
+   "difference": 0.0056,
+   "bootstrap_95": [
+    -0.1,
+    0.1056
+   ],
+   "bootstrap_share_above_zero": 0.5238,
+   "items_new_better": 14,
+   "items_old_better": 9,
+   "item_sign_test_p": 0.4049,
+   "pairs": 180,
+   "pairs_only_new_right": 28,
+   "pairs_only_old_right": 27,
+   "mcnemar_exact_p": 1.0
+  },
+  "training seed 43 vs training seed 42 | fresh | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.5156,
+   "accuracy_old": 0.5444,
+   "difference": -0.0289,
+   "bootstrap_95": [
+    -0.0756,
+    0.0178
+   ],
+   "bootstrap_share_above_zero": 0.1036,
+   "items_new_better": 23,
+   "items_old_better": 33,
+   "item_sign_test_p": 0.2288,
+   "pairs": 450,
+   "pairs_only_new_right": 34,
+   "pairs_only_old_right": 47,
+   "mcnemar_exact_p": 0.1821
+  },
+  "training seed 43 vs training seed 42 | fresh | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.5511,
+   "accuracy_old": 0.58,
+   "difference": -0.0289,
+   "bootstrap_95": [
+    -0.0756,
+    0.0178
+   ],
+   "bootstrap_share_above_zero": 0.112,
+   "items_new_better": 25,
+   "items_old_better": 35,
+   "item_sign_test_p": 0.2451,
+   "pairs": 450,
+   "pairs_only_new_right": 36,
+   "pairs_only_old_right": 49,
+   "mcnemar_exact_p": 0.1928
+  },
+  "runC-replay-epoch2 vs base | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.5133,
+   "accuracy_old": 0.4311,
+   "difference": 0.0822,
+   "bootstrap_95": [
+    0.0022,
+    0.16
+   ],
+   "bootstrap_share_above_zero": 0.9782,
+   "items_new_better": 49,
+   "items_old_better": 38,
+   "item_sign_test_p": 0.2836,
+   "pairs": 450,
+   "pairs_only_new_right": 110,
+   "pairs_only_old_right": 73,
+   "mcnemar_exact_p": 0.0076
+  },
+  "runC-replay-epoch2 vs base | cap 2048 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4611,
+   "accuracy_old": 0.3667,
+   "difference": 0.0944,
+   "bootstrap_95": [
+    0.0111,
+    0.175
+   ],
+   "bootstrap_share_above_zero": 0.987,
+   "items_new_better": 39,
+   "items_old_better": 30,
+   "item_sign_test_p": 0.3356,
+   "pairs": 360,
+   "pairs_only_new_right": 86,
+   "pairs_only_old_right": 52,
+   "mcnemar_exact_p": 0.0048
+  },
+  "runC-replay-epoch2 vs base | cap 2048 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7222,
+   "accuracy_old": 0.6889,
+   "difference": 0.0333,
+   "bootstrap_95": [
+    -0.1667,
+    0.2333
+   ],
+   "bootstrap_share_above_zero": 0.6226,
+   "items_new_better": 10,
+   "items_old_better": 8,
+   "item_sign_test_p": 0.8145,
+   "pairs": 90,
+   "pairs_only_new_right": 24,
+   "pairs_only_old_right": 21,
+   "mcnemar_exact_p": 0.766
+  },
+  "runC-replay-epoch2 vs base | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.5378,
+   "accuracy_old": 0.4867,
+   "difference": 0.0511,
+   "bootstrap_95": [
+    -0.0311,
+    0.1333
+   ],
+   "bootstrap_share_above_zero": 0.8845,
+   "items_new_better": 49,
+   "items_old_better": 45,
+   "item_sign_test_p": 0.7572,
+   "pairs": 450,
+   "pairs_only_new_right": 110,
+   "pairs_only_old_right": 87,
+   "mcnemar_exact_p": 0.1168
+  },
+  "runC-replay-epoch2 vs base | cap 4096 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4917,
+   "accuracy_old": 0.4194,
+   "difference": 0.0722,
+   "bootstrap_95": [
+    -0.0167,
+    0.1611
+   ],
+   "bootstrap_share_above_zero": 0.9446,
+   "items_new_better": 41,
+   "items_old_better": 36,
+   "item_sign_test_p": 0.6488,
+   "pairs": 360,
+   "pairs_only_new_right": 91,
+   "pairs_only_old_right": 65,
+   "mcnemar_exact_p": 0.045
+  },
+  "runC-replay-epoch2 vs base | cap 4096 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7222,
+   "accuracy_old": 0.7556,
+   "difference": -0.0333,
+   "bootstrap_95": [
+    -0.2333,
+    0.1667
+   ],
+   "bootstrap_share_above_zero": 0.3461,
+   "items_new_better": 8,
+   "items_old_better": 9,
+   "item_sign_test_p": 1.0,
+   "pairs": 90,
+   "pairs_only_new_right": 19,
+   "pairs_only_old_right": 22,
+   "mcnemar_exact_p": 0.7552
+  },
+  "runC-replay-epoch2 vs runC-epoch2 | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.5133,
+   "accuracy_old": 0.52,
+   "difference": -0.0067,
+   "bootstrap_95": [
+    -0.0511,
+    0.0378
+   ],
+   "bootstrap_share_above_zero": 0.3884,
+   "items_new_better": 25,
+   "items_old_better": 26,
+   "item_sign_test_p": 1.0,
+   "pairs": 450,
+   "pairs_only_new_right": 41,
+   "pairs_only_old_right": 44,
+   "mcnemar_exact_p": 0.8284
+  },
+  "runC-replay-epoch2 vs runC-epoch2 | cap 2048 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4611,
+   "accuracy_old": 0.4694,
+   "difference": -0.0083,
+   "bootstrap_95": [
+    -0.0611,
+    0.0417
+   ],
+   "bootstrap_share_above_zero": 0.379,
+   "items_new_better": 20,
+   "items_old_better": 21,
+   "item_sign_test_p": 1.0,
+   "pairs": 360,
+   "pairs_only_new_right": 32,
+   "pairs_only_old_right": 35,
+   "mcnemar_exact_p": 0.8072
+  },
+  "runC-replay-epoch2 vs runC-epoch2 | cap 2048 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7222,
+   "accuracy_old": 0.7222,
+   "difference": 0.0,
+   "bootstrap_95": [
+    -0.1,
+    0.1
+   ],
+   "bootstrap_share_above_zero": 0.4888,
+   "items_new_better": 5,
+   "items_old_better": 5,
+   "item_sign_test_p": 1.0,
+   "pairs": 90,
+   "pairs_only_new_right": 9,
+   "pairs_only_old_right": 9,
+   "mcnemar_exact_p": 1.0
+  },
+  "runC-replay-epoch2 vs runC-epoch2 | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.5378,
+   "accuracy_old": 0.5467,
+   "difference": -0.0089,
+   "bootstrap_95": [
+    -0.0556,
+    0.0378
+   ],
+   "bootstrap_share_above_zero": 0.3576,
+   "items_new_better": 27,
+   "items_old_better": 29,
+   "item_sign_test_p": 0.8939,
+   "pairs": 450,
+   "pairs_only_new_right": 45,
+   "pairs_only_old_right": 49,
+   "mcnemar_exact_p": 0.7572
+  },
+  "runC-replay-epoch2 vs runC-epoch2 | cap 4096 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4917,
+   "accuracy_old": 0.5028,
+   "difference": -0.0111,
+   "bootstrap_95": [
+    -0.0667,
+    0.0417
+   ],
+   "bootstrap_share_above_zero": 0.3471,
+   "items_new_better": 22,
+   "items_old_better": 24,
+   "item_sign_test_p": 0.883,
+   "pairs": 360,
+   "pairs_only_new_right": 36,
+   "pairs_only_old_right": 40,
+   "mcnemar_exact_p": 0.731
+  },
+  "runC-replay-epoch2 vs runC-epoch2 | cap 4096 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7222,
+   "accuracy_old": 0.7222,
+   "difference": 0.0,
+   "bootstrap_95": [
+    -0.1,
+    0.1
+   ],
+   "bootstrap_share_above_zero": 0.4948,
+   "items_new_better": 5,
+   "items_old_better": 5,
+   "item_sign_test_p": 1.0,
+   "pairs": 90,
+   "pairs_only_new_right": 9,
+   "pairs_only_old_right": 9,
+   "mcnemar_exact_p": 1.0
+  },
+  "runC-replay-epoch2 vs base | fresh | cap 2048 | all": {
+   "items": 150,
+   "accuracy_new": 0.52,
+   "accuracy_old": 0.4289,
+   "difference": 0.0911,
+   "bootstrap_95": [
+    0.0178,
+    0.1644
+   ],
+   "bootstrap_share_above_zero": 0.9929,
+   "items_new_better": 55,
+   "items_old_better": 31,
+   "item_sign_test_p": 0.0127,
+   "pairs": 450,
+   "pairs_only_new_right": 106,
+   "pairs_only_old_right": 65,
+   "mcnemar_exact_p": 0.0021
+  },
+  "runC-replay-epoch2 vs base | pinned and fresh | cap 2048 | all": {
+   "items": 300,
+   "accuracy_new": 0.5167,
+   "accuracy_old": 0.43,
+   "difference": 0.0867,
+   "bootstrap_95": [
+    0.0333,
+    0.1389
+   ],
+   "bootstrap_share_above_zero": 0.9993,
+   "items_new_better": 104,
+   "items_old_better": 69,
+   "item_sign_test_p": 0.0095,
+   "pairs": 900,
+   "pairs_only_new_right": 216,
+   "pairs_only_old_right": 138,
+   "mcnemar_exact_p": 0.0
+  },
+  "runC-replay-epoch2 vs base | fresh | cap 2048 | risk": {
+   "items": 120,
+   "accuracy_new": 0.4694,
+   "accuracy_old": 0.375,
+   "difference": 0.0944,
+   "bootstrap_95": [
+    0.0111,
+    0.1778
+   ],
+   "bootstrap_share_above_zero": 0.985,
+   "items_new_better": 47,
+   "items_old_better": 27,
+   "item_sign_test_p": 0.0265,
+   "pairs": 360,
+   "pairs_only_new_right": 91,
+   "pairs_only_old_right": 57,
+   "mcnemar_exact_p": 0.0065
+  },
+  "runC-replay-epoch2 vs base | pinned and fresh | cap 2048 | risk": {
+   "items": 240,
+   "accuracy_new": 0.4653,
+   "accuracy_old": 0.3708,
+   "difference": 0.0944,
+   "bootstrap_95": [
+    0.0347,
+    0.1542
+   ],
+   "bootstrap_share_above_zero": 0.9989,
+   "items_new_better": 86,
+   "items_old_better": 57,
+   "item_sign_test_p": 0.0189,
+   "pairs": 720,
+   "pairs_only_new_right": 177,
+   "pairs_only_old_right": 109,
+   "mcnemar_exact_p": 0.0001
+  },
+  "runC-replay-epoch2 vs base | fresh | cap 2048 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7222,
+   "accuracy_old": 0.6444,
+   "difference": 0.0778,
+   "bootstrap_95": [
+    -0.0667,
+    0.2222
+   ],
+   "bootstrap_share_above_zero": 0.8469,
+   "items_new_better": 8,
+   "items_old_better": 4,
+   "item_sign_test_p": 0.3877,
+   "pairs": 90,
+   "pairs_only_new_right": 15,
+   "pairs_only_old_right": 8,
+   "mcnemar_exact_p": 0.21
+  },
+  "runC-replay-epoch2 vs base | pinned and fresh | cap 2048 | diagnosis": {
+   "items": 60,
+   "accuracy_new": 0.7222,
+   "accuracy_old": 0.6667,
+   "difference": 0.0556,
+   "bootstrap_95": [
+    -0.0722,
+    0.1778
+   ],
+   "bootstrap_share_above_zero": 0.796,
+   "items_new_better": 18,
+   "items_old_better": 12,
+   "item_sign_test_p": 0.3616,
+   "pairs": 180,
+   "pairs_only_new_right": 39,
+   "pairs_only_old_right": 29,
+   "mcnemar_exact_p": 0.275
+  },
+  "runC-replay-epoch2 vs base | fresh | cap 4096 | all": {
+   "items": 150,
+   "accuracy_new": 0.5622,
+   "accuracy_old": 0.4933,
+   "difference": 0.0689,
+   "bootstrap_95": [
+    -0.0067,
+    0.1467
+   ],
+   "bootstrap_share_above_zero": 0.9606,
+   "items_new_better": 51,
+   "items_old_better": 37,
+   "item_sign_test_p": 0.1654,
+   "pairs": 450,
+   "pairs_only_new_right": 108,
+   "pairs_only_old_right": 77,
+   "mcnemar_exact_p": 0.0271
+  },
+  "runC-replay-epoch2 vs base | pinned and fresh | cap 4096 | all": {
+   "items": 300,
+   "accuracy_new": 0.55,
+   "accuracy_old": 0.49,
+   "difference": 0.06,
+   "bootstrap_95": [
+    0.0056,
+    0.1144
+   ],
+   "bootstrap_share_above_zero": 0.9847,
+   "items_new_better": 100,
+   "items_old_better": 82,
+   "item_sign_test_p": 0.2075,
+   "pairs": 900,
+   "pairs_only_new_right": 218,
+   "pairs_only_old_right": 164,
+   "mcnemar_exact_p": 0.0066
+  },
+  "runC-replay-epoch2 vs base | fresh | cap 4096 | risk": {
+   "items": 120,
+   "accuracy_new": 0.5222,
+   "accuracy_old": 0.4417,
+   "difference": 0.0806,
+   "bootstrap_95": [
+    -0.0083,
+    0.1694
+   ],
+   "bootstrap_share_above_zero": 0.9588,
+   "items_new_better": 45,
+   "items_old_better": 32,
+   "item_sign_test_p": 0.1711,
+   "pairs": 360,
+   "pairs_only_new_right": 95,
+   "pairs_only_old_right": 66,
+   "mcnemar_exact_p": 0.027
+  },
+  "runC-replay-epoch2 vs base | pinned and fresh | cap 4096 | risk": {
+   "items": 240,
+   "accuracy_new": 0.5069,
+   "accuracy_old": 0.4306,
+   "difference": 0.0764,
+   "bootstrap_95": [
+    0.0111,
+    0.1389
+   ],
+   "bootstrap_share_above_zero": 0.9891,
+   "items_new_better": 86,
+   "items_old_better": 68,
+   "item_sign_test_p": 0.1705,
+   "pairs": 720,
+   "pairs_only_new_right": 186,
+   "pairs_only_old_right": 131,
+   "mcnemar_exact_p": 0.0024
+  },
+  "runC-replay-epoch2 vs base | fresh | cap 4096 | diagnosis": {
+   "items": 30,
+   "accuracy_new": 0.7222,
+   "accuracy_old": 0.7,
+   "difference": 0.0222,
+   "bootstrap_95": [
+    -0.1,
+    0.1556
+   ],
+   "bootstrap_share_above_zero": 0.6332,
+   "items_new_better": 6,
+   "items_old_better": 5,
+   "item_sign_test_p": 1.0,
+   "pairs": 90,
+   "pairs_only_new_right": 13,
+   "pairs_only_old_right": 11,
+   "mcnemar_exact_p": 0.8388
+  },
+  "runC-replay-epoch2 vs base | pinned and fresh | cap 4096 | diagnosis": {
+   "items": 60,
+   "accuracy_new": 0.7222,
+   "accuracy_old": 0.7278,
+   "difference": -0.0056,
+   "bootstrap_95": [
+    -0.1222,
+    0.1167
+   ],
+   "bootstrap_share_above_zero": 0.4466,
+   "items_new_better": 14,
+   "items_old_better": 14,
+   "item_sign_test_p": 1.0,
+   "pairs": 180,
+   "pairs_only_new_right": 32,
+   "pairs_only_old_right": 33,
+   "mcnemar_exact_p": 1.0
+  }
+ },
+ "seed_accuracy": {
+  "runC-epoch2 | cap 2048": {
+   "accuracy_by_seed": [
+    0.5533,
+    0.52,
+    0.4867
+   ],
+   "spread": 0.0667
+  },
+  "wrong15-epoch2 | cap 2048": {
+   "accuracy_by_seed": [
+    0.46,
+    0.4733,
+    0.4733
+   ],
+   "spread": 0.0133
+  },
+  "runC-epoch2 | cap 4096": {
+   "accuracy_by_seed": [
+    0.58,
+    0.5467,
+    0.5133
+   ],
+   "spread": 0.0667
+  },
+  "wrong15-epoch2 | cap 4096": {
+   "accuracy_by_seed": [
+    0.4867,
+    0.4933,
+    0.4933
+   ],
+   "spread": 0.0067
+  },
+  "wrong30-epoch2 | cap 2048": {
+   "accuracy_by_seed": [
+    0.3667,
+    0.4,
+    0.3733
+   ],
+   "spread": 0.0333
+  },
+  "wrong30-epoch2 | cap 4096": {
+   "accuracy_by_seed": [
+    0.3867,
+    0.42,
+    0.38
+   ],
+   "spread": 0.04
+  }
+ },
+ "training_seeds": {
+  "cap 2048": {
+   "seed42_accuracy_by_sampling_seed": [
+    0.5533,
+    0.52,
+    0.4867
+   ],
+   "seed43_accuracy_by_sampling_seed": [
+    0.4867,
+    0.5067,
+    0.46
+   ],
+   "seed42_accuracy": 0.52,
+   "seed43_accuracy": 0.4844
+  },
+  "cap 4096": {
+   "seed42_accuracy_by_sampling_seed": [
+    0.58,
+    0.5467,
+    0.5133
+   ],
+   "seed43_accuracy_by_sampling_seed": [
+    0.54,
+    0.52,
+    0.48
+   ],
+   "seed42_accuracy": 0.5467,
+   "seed43_accuracy": 0.5133
+  },
+  "fresh cap 2048": {
+   "seed42_accuracy": 0.5444,
+   "seed43_accuracy": 0.5156,
+   "seed43_accuracy_by_sampling_seed": [
+    0.5,
+    0.5067,
+    0.54
+   ]
+  },
+  "fresh cap 4096": {
+   "seed42_accuracy": 0.58,
+   "seed43_accuracy": 0.5511,
+   "seed43_accuracy_by_sampling_seed": [
+    0.5267,
+    0.54,
+    0.5867
+   ]
+  }
+ },
+ "cap_split_runC_epoch2_vs_base_cap_4096": {
+  "old_finished": {
+   "pairs": 343,
+   "old_right": 217,
+   "new_right": 204
+  },
+  "old_capped": {
+   "pairs": 107,
+   "old_right": 2,
+   "new_right": 42
+  }
+ }
+}
