@@ -11,7 +11,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
 - Best-use tracks: none
 - Team lead: @faulknerpearce
-- Branch of the public fork that holds the final code: master
+- Branch of the public fork that holds the final code: submission/public
 
 ## What changed and why
 
