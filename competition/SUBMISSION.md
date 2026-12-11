@@ -27,10 +27,16 @@ Accuracy on 150 held-out MedCalc-Bench Verified risk and diagnosis notes, fracti
 ## How to reproduce
 
 ```bash
-python -m scripts.environments.inference.medcalc_eval --model aseryx-halo/qwen3.5-9b-medcalc --out_dir /tmp/rerun/ours --caps 2048 3072 4096
+python scripts/training/sft.py examples/sft/qwen3_5/qwen3.5-9b-medcalc-nothink-lora.yaml
 ```
 
-One GPU, measured on a B200, about 4 minutes. The repository name is a placeholder until the adapter is published; run the same command with `--model Qwen/Qwen3.5-9B` for the base model.
+One GPU, measured on a B200, about 13 minutes. The recipe loads its 3,590 training rows from the dataset repository named in `finetune.dataset`, a placeholder name until the rows are published.
+
+The eval command scores a model, the adapter or the base model, over 3 seeds:
+
+```bash
+python -m scripts.environments.inference.medcalc_eval --model <model> --out_dir <out_dir> --caps 2048 3072 4096
+```
 
 ## What it builds on
 

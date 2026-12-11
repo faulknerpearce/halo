@@ -55,11 +55,11 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python -m scripts.environments.inference.medcalc_eval --model aseryx-halo/qwen3.5-9b-medcalc --out_dir /tmp/rerun/ours --caps 2048 3072 4096"       # ONE command that reproduces your result. The repository name is a placeholder until the adapter is published.
-  config: ""        # path of the configuration it uses, if any
+  command: "python scripts/training/sft.py examples/sft/qwen3_5/qwen3.5-9b-medcalc-nothink-lora.yaml"       # ONE command that reproduces your result: the training run.
+  config: "examples/sft/qwen3_5/qwen3.5-9b-medcalc-nothink-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "B200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 4     # how long the command takes on that hardware
+  minutes: 13     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
