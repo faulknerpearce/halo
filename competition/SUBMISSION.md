@@ -44,7 +44,7 @@ Qwen/Qwen3.5-9B, nsk7153/MedCalc-Bench-Verified, OpenAssistant/oasst2 (Apache-2.
 
 ## Limits
 
-The gain is measured on held-out notes of one public set. On the further notes the 95% interval of the difference over items is -0.011 to +0.147, and the adapter was trained under one seed. On GPQA Diamond the 95% interval of the drop reaches 5.2 points, past its 3.0 allowance, so a drop of that size is not excluded by 198 items. It was not run on a laptop.
+The gain is measured on held-out notes of one public set. On the further notes the 95% interval of the difference over items is -0.007 to +0.147 (bootstrap seed 20261211), and the adapter was trained under one seed. On GPQA Diamond the 95% interval of the drop reaches 5.2 points, past its 3.0 allowance, so a drop of that size is not excluded by 198 items. It was not run on a laptop. Scaling the adapter's update back toward the base model, by 0.75 or 0.50, did not beat it on the pinned notes ([results](results/medcalc-adapter-scale-2026-12-11/README.md)).
 
 ## Acknowledgment
 
