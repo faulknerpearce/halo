@@ -1,0 +1,36 @@
+{
+  "rows": 1500,
+  "sha256": "5de7da1e71807279eaad0128282dd3f6478a65d75fe5b8fd8f0cfdd885110def",
+  "tokens": 1221354,
+  "model": "Qwen/Qwen3.5-9B",
+  "sources": {
+    "oasst2": {
+      "replies": 1200,
+      "dropped": {
+        "cut at the token cap": 9
+      },
+      "passed": 1191,
+      "chosen": 900,
+      "tokens": 786833
+    },
+    "gsm8k_train": {
+      "replies": 400,
+      "dropped": {
+        "cut at the token cap": 3
+      },
+      "passed": 397,
+      "chosen": 300,
+      "tokens": 140773
+    },
+    "hermes_tools": {
+      "replies": 400,
+      "dropped": {
+        "no tool call": 7,
+        "template does not reproduce the reply": 1
+      },
+      "passed": 392,
+      "chosen": 300,
+      "tokens": 293748
+    }
+  }
+}

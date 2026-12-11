@@ -1,0 +1,69 @@
+{
+  "prompts": 2000,
+  "sha256": "4755fa71fbb8e97d278de349d71dfb2d9f40191a982dbe58342bf6ccf554c151",
+  "gram_words": 8,
+  "max_prompt_chars": 6000,
+  "draw_seed": 20261211,
+  "sources": {
+    "oasst2": {
+      "repo": "OpenAssistant/oasst2",
+      "config": null,
+      "split": "train",
+      "revision": "179dd21fc55192153d94adb0e0ce8f69e222bf75",
+      "licence": "Apache-2.0",
+      "url": "https://huggingface.co/datasets/OpenAssistant/oasst2",
+      "candidates": 5126,
+      "dropped": {
+        "repeats an earlier prompt of its source": 65,
+        "longer than 6000 characters": 2,
+        "shares an 8-word sequence with a benchmark item": 2
+      },
+      "passed": 5057,
+      "drawn": 1200
+    },
+    "gsm8k_train": {
+      "repo": "openai/gsm8k",
+      "config": "main",
+      "split": "train",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "licence": "MIT",
+      "url": "https://huggingface.co/datasets/openai/gsm8k",
+      "candidates": 7473,
+      "dropped": {
+        "shares an 8-word sequence with a benchmark item": 94
+      },
+      "passed": 7379,
+      "drawn": 400
+    },
+    "hermes_tools": {
+      "repo": "NousResearch/hermes-function-calling-v1",
+      "config": "func_calling_singleturn",
+      "split": "train",
+      "revision": "dae3e1d28cfbcf4b915c04ea1e072030529b4bda",
+      "licence": "Apache-2.0",
+      "url": "https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1",
+      "candidates": 1832,
+      "dropped": {
+        "has a BFCL function name": 7,
+        "longer than 6000 characters": 732
+      },
+      "passed": 1093,
+      "drawn": 400
+    }
+  },
+  "benchmarks": {
+    "items": {
+      "ifeval": 541,
+      "gsm8k_test": 1319,
+      "gpqa_extended": 546,
+      "bfcl_simple_multiple": 600
+    },
+    "bfcl_function_names": 588,
+    "repos": {
+      "ifeval": "google/IFEval",
+      "gsm8k_test": "openai/gsm8k",
+      "gpqa_extended": "Idavidrein/gpqa",
+      "bfcl": "gorilla-llm/Berkeley-Function-Calling-Leaderboard"
+    }
+  }
+}
