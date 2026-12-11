@@ -1,0 +1,9 @@
+Row Number,Calculator Name,Calculator ID,Category,Output Type,Note ID,Patient Note,Question,Ground Truth Answer,Lower Limit,Upper Limit,Ground Truth Explanation,Relevant Entities
+10,CHA2DS2-VASc Score for Atrial Fibrillation Stroke Risk,1,risk,integer,pmc-10,Note risk 0 about a patient aged 60.,What is the CHA2DS2-VASc Score for Atrial Fibrillation Stroke Risk?,0,0,0,Worked.,{}
+11,CHA2DS2-VASc Score for Atrial Fibrillation Stroke Risk,1,risk,integer,pmc-11,Note risk 1 about a patient aged 61.,What is the CHA2DS2-VASc Score for Atrial Fibrillation Stroke Risk?,2,2,2,Worked.,{}
+12,CHA2DS2-VASc Score for Atrial Fibrillation Stroke Risk,1,risk,integer,pmc-12,Note risk 2 about a patient aged 62.,What is the CHA2DS2-VASc Score for Atrial Fibrillation Stroke Risk?,3,3,3,Worked.,{}
+20,SIRS Criteria,1,diagnosis,integer,pmc-20,Note sirs 0 with temperature 38.,What is the SIRS Criteria?,1,1,1,Worked.,{}
+21,SIRS Criteria,1,diagnosis,integer,pmc-21,Note sirs 1 with temperature 39.,What is the SIRS Criteria?,2,2,2,Worked.,{}
+22,SIRS Criteria,1,diagnosis,integer,pmc-22,Note sirs 2 with temperature 40.,What is the SIRS Criteria?,4,4,4,Worked.,{}
+30,Body Mass Index (BMI),1,physical,decimal,pmc-30,Note bmi 0.,What is the Body Mass Index (BMI)?,20,19,21,Worked.,{}
+31,Body Mass Index (BMI),1,physical,decimal,pmc-31,Note bmi 1.,What is the Body Mass Index (BMI)?,21,20,22,Worked.,{}
