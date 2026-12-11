@@ -1,0 +1,50 @@
+# Offline GRPO, Qwen3.5-9B LoRA, on groups of the model's own MedCalc replies written with thinking off: one B200.
+# Each row is one note's prompt, its sampled replies as the group and a 0/1 reward per reply (right and ended its turn,
+# or not), the rows scripts/before_training/medcalc/build_offline_grpo_rows.py writes. A completion's `content` is the
+# reply, so the chat template renders it after an empty think block, as the eval samples it with thinking off.
+# Launch: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/grpo/offline.py examples/grpo/offline/qwen3_5/offline-grpo-qwen3.5-9b-medcalc-nothink-lora.yaml
+
+# --- Model ---
+# The multimodal class loads, as in the SFT recipe, so the adapter's keys address `language_model.layers`.
+model_name_or_path: Qwen/Qwen3.5-9B
+pad_token: <|endoftext|>
+eos_token: <|im_end|>
+
+# --- LoRA (the SFT recipe's modules: full-attention projections and every layer's MLP) ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Dataset (the launcher points `dataset` at the groups it trains) ---
+dataset:
+- medcalc/offline-grpo-groups.jsonl
+dataset_num_proc: 16
+
+# --- Offline GRPO ---
+# z_norm advantages sum to zero within a group, so the assistant header every completion shares gets no net gradient.
+# The `grpo` loss counts each completion alike, so a reply cut at the cap does not outweigh a short one by its length.
+advantage_method: z_norm
+loss_type: grpo
+
+# --- Sequence lengths (the longest prompt is 2,627 tokens; a reply holds at most 4,096, the cap it was sampled at) ---
+max_prompt_length: 3072
+max_completion_length: 4160
+
+# --- Training ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1.0
+
+# --- Checkpointing (no eval split: the eval runs separately on the held-out test notes) ---
+output_dir: checkpoints/offline-grpo-qwen3.5-9b-medcalc-nothink-lora
+save_strategy: epoch
+save_total_limit: 1
+save_only_model: true
+logging_steps: 1
+remove_unused_columns: false

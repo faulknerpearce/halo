@@ -1,0 +1,53 @@
+# Qwen3.5-9B LoRA SFT on the MedCalc risk and diagnosis calculators: one B200, text rows on the multimodal checkpoint.
+# Rows are written by scripts/before_training/medcalc/build_answer_rows.py (or build_own_rows.py): the screening's
+# prompt over a patient note, then a reply whose `reasoning_content` is the thinking block and whose `content` is the
+# {"answer": ...} JSON the grader reads. The checkpoint's chat template renders the reply as
+# `<|im_start|>assistant\n<think>\n{reasoning}\n</think>\n\n{answer}<|im_end|>`, and a generation prompt ends at the
+# same `<think>\n`, so a row starts where the eval's sampling starts.
+# Launch: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py examples/sft/qwen3_5/qwen3.5-9b-medcalc-risk-lora.yaml
+
+# --- Model ---
+# The multimodal class loads (no text_only_model), so the adapter's keys address `language_model.layers` as they do on
+# the hub checkpoint a judge loads it onto.
+model_name_or_path: Qwen/Qwen3.5-9B
+pad_token: <|endoftext|>
+eos_token: <|im_end|>
+
+# --- LoRA (r=16, alpha 32, the full-attention layers' projections and every layer's MLP) ---
+# The linear-attention layers' own projections stay frozen, so the adapter holds only modules every serving engine's
+# LoRA path adapts.
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Dataset (the launcher points `dataset` at the rows it trains) ---
+dataset:
+- medcalc/rows.jsonl
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+dataset_num_proc: 16
+
+# --- Sequence ---
+packing: true
+max_length: 8192
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Optimizer & LR ---
+# A packed row of 8,192 tokens holds about 4.5 notes, so accumulation 4 is about 18 notes and 116 steps an epoch, the
+# step count of the Track L fine-tunes of this model (250 steps of 16 items). The rate is 1e-4: those fine-tunes trained
+# five-token answers at 2e-4, and this run trains long thinking text, where a high rate drifts the replies.
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 2.0
+
+# --- Checkpointing (no eval split: the eval runs separately on the held-out test notes) ---
+# One save at the end of each epoch, so the eval scores both epochs from one run.
+output_dir: checkpoints/qwen3.5-9b-medcalc-risk-lora
+save_strategy: epoch
+save_total_limit: 2
+save_only_model: true
+logging_steps: 1
