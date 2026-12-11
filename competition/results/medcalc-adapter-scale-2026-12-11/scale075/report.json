@@ -1,0 +1,108 @@
+{
+  "model": "/mnt/halo/qwen-adapter-scale/submitted/scale-0.75",
+  "settings": {
+    "engine": "vllm",
+    "test_file": "nsk7153/MedCalc-Bench-Verified/test_data.csv",
+    "test_sha256": "9d296b09668d945d7c4ad8136032e984a3a3b8b0a7b046eb0f9f787331d9d97d",
+    "item_seed": 20261210,
+    "fresh": false,
+    "items": 150,
+    "max_tokens": 4096,
+    "caps": [
+      2048,
+      3072,
+      4096
+    ],
+    "thinking": false,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "presence_penalty": 1.5
+    }
+  },
+  "seeds": {
+    "1": {
+      "items": 150,
+      "replies": 150,
+      "capped": 0,
+      "mean_tokens": 821.5,
+      "grades": {
+        "wrong": 78,
+        "right": 72
+      },
+      "accuracy": 0.48,
+      "accuracy_by_cap": {
+        "2048": 0.46,
+        "3072": 0.48,
+        "4096": 0.48
+      },
+      "right_tokens": {
+        "median": 613.0,
+        "p90": 1033
+      }
+    },
+    "2": {
+      "items": 150,
+      "replies": 150,
+      "capped": 0,
+      "mean_tokens": 820.7,
+      "grades": {
+        "wrong": 71,
+        "right": 79
+      },
+      "accuracy": 0.5267,
+      "accuracy_by_cap": {
+        "2048": 0.5133,
+        "3072": 0.5267,
+        "4096": 0.5267
+      },
+      "right_tokens": {
+        "median": 617,
+        "p90": 1169
+      }
+    },
+    "3": {
+      "items": 150,
+      "replies": 150,
+      "capped": 0,
+      "mean_tokens": 801.7,
+      "grades": {
+        "right": 78,
+        "wrong": 72
+      },
+      "accuracy": 0.52,
+      "accuracy_by_cap": {
+        "2048": 0.5133,
+        "3072": 0.52,
+        "4096": 0.52
+      },
+      "right_tokens": {
+        "median": 618.0,
+        "p90": 1063
+      }
+    }
+  },
+  "headline": {
+    "accuracy": 0.5089,
+    "spread": 0.0467,
+    "by_cap": {
+      "2048": {
+        "accuracy": 0.4955,
+        "spread": 0.0533
+      },
+      "3072": {
+        "accuracy": 0.5089,
+        "spread": 0.0467
+      },
+      "4096": {
+        "accuracy": 0.5089,
+        "spread": 0.0467
+      }
+    },
+    "right_tokens": {
+      "median": 616,
+      "p90": 1082
+    }
+  }
+}

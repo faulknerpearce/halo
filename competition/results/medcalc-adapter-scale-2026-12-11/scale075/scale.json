@@ -1,0 +1,8 @@
+{
+  "scale": 0.75,
+  "method": "every lora_B weight multiplied by scale in fp32, cast back to its dtype; lora_A and the config as saved",
+  "lora_b_tensors": 128,
+  "source": "/mnt/halo/qwen-medcalc/qwen-20261211T055251Z/explain-replay/train/checkpoint-304",
+  "source_sha256": "4ba52724ec7c7bffe5657627489c5b6a50af328f43ea4b6ac48239146690a412",
+  "sha256": "3ece319396d44c95c726dc24b78325c9b0e2b21b3f190b610c301fd50cdfec46"
+}
