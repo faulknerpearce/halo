@@ -6,7 +6,7 @@
 # The checkpoint's chat template renders such a reply as `<|im_start|>assistant\n<think>\n\n</think>\n\n{reply}<|im_end|>`,
 # and with `enable_thinking` false its generation prompt ends at the same `</think>\n\n`, so a row trains the text the
 # eval samples with thinking off.
-# Launch: python scripts/training/sft.py examples/sft/qwen3_5/qwen3.5-9b-medcalc-nothink-lora.yaml
+# Launch: python scripts/training/sft.py examples/sft/qwen3_5/qwen3.5-9b-medcalc-nothink-lora.yaml --report_to=none
 
 # --- Model ---
 # The multimodal class loads (no text_only_model), so the adapter's keys address `language_model.layers` as they do on
