@@ -1,0 +1,6 @@
+benchmark         base   tuned    drop  allowed      95% interval  status
+ifeval           81.50   74.00    7.50     5.00  [  4.33,  10.50]  DROP
+gsm8k            84.50   81.33    3.17     8.00  [ -2.00,   8.33]  ok
+gpqa_diamond     60.61   35.86   24.75     3.02  [ 18.52,  30.81]  DROP
+bfcl             91.67   80.17   11.50     3.00  [  7.83,  15.50]  DROP
+Gate F: a benchmark dropped past its allowance

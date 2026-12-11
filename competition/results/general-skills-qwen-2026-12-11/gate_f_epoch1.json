@@ -1,0 +1,57 @@
+{
+  "benchmarks": {
+    "ifeval": {
+      "base": 81.5,
+      "tuned": 74.0,
+      "drop": 7.5,
+      "allowed_drop": 5.0,
+      "base_seeds": 3,
+      "tuned_seeds": 3,
+      "drop_interval": [
+        4.333333333333334,
+        10.500000000000002
+      ],
+      "within_allowed": false
+    },
+    "gsm8k": {
+      "base": 84.5,
+      "tuned": 81.33,
+      "drop": 3.17,
+      "allowed_drop": 8.0,
+      "base_seeds": 3,
+      "tuned_seeds": 3,
+      "drop_interval": [
+        -1.9999999999999993,
+        8.333333333333334
+      ],
+      "within_allowed": true
+    },
+    "gpqa_diamond": {
+      "base": 60.61,
+      "tuned": 35.86,
+      "drop": 24.75,
+      "allowed_drop": 3.02,
+      "base_seeds": 3,
+      "tuned_seeds": 3,
+      "drop_interval": [
+        18.51851851851852,
+        30.808080808080813
+      ],
+      "within_allowed": false
+    },
+    "bfcl": {
+      "base": 91.67,
+      "tuned": 80.17,
+      "drop": 11.5,
+      "allowed_drop": 3.0,
+      "base_seeds": 3,
+      "tuned_seeds": 3,
+      "drop_interval": [
+        7.833333333333334,
+        15.5
+      ],
+      "within_allowed": false
+    }
+  },
+  "passed": false
+}

@@ -1,0 +1,383 @@
+{
+ "gram_words": 13,
+ "threshold": 0.1,
+ "train_rows": 2123,
+ "flagged": 33,
+ "flagged_by_prefix_too": 31,
+ "flagged_not_by_prefix": [
+  "6446",
+  "6642"
+ ],
+ "prefix_matches_below_threshold": [],
+ "sharing_something_below_threshold": 218,
+ "largest_share_below_threshold": 0.053082191780821915,
+ "flagged_rows": [
+  {
+   "row": "807",
+   "calculator": "CHA2DS2-VASc Score for Atrial Fibrillation Stroke Risk",
+   "sequences": 404,
+   "shared": 383,
+   "share": 0.948019801980198,
+   "test_rows": [
+    "628"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "908",
+   "calculator": "CHA2DS2-VASc Score for Atrial Fibrillation Stroke Risk",
+   "sequences": 430,
+   "shared": 430,
+   "share": 1.0,
+   "test_rows": [
+    "254"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "988",
+   "calculator": "CHA2DS2-VASc Score for Atrial Fibrillation Stroke Risk",
+   "sequences": 567,
+   "shared": 567,
+   "share": 1.0,
+   "test_rows": [
+    "418"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "1079",
+   "calculator": "CHA2DS2-VASc Score for Atrial Fibrillation Stroke Risk",
+   "sequences": 129,
+   "shared": 129,
+   "share": 1.0,
+   "test_rows": [
+    "632"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "2739",
+   "calculator": "Wells' Criteria for Pulmonary Embolism",
+   "sequences": 543,
+   "shared": 426,
+   "share": 0.7845303867403315,
+   "test_rows": [
+    "43"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "2833",
+   "calculator": "Wells' Criteria for Pulmonary Embolism",
+   "sequences": 405,
+   "shared": 393,
+   "share": 0.9703703703703703,
+   "test_rows": [
+    "823"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "2855",
+   "calculator": "Wells' Criteria for Pulmonary Embolism",
+   "sequences": 910,
+   "shared": 897,
+   "share": 0.9857142857142858,
+   "test_rows": [
+    "529",
+    "879"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "2885",
+   "calculator": "Wells' Criteria for Pulmonary Embolism",
+   "sequences": 809,
+   "shared": 809,
+   "share": 1.0,
+   "test_rows": [
+    "416"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "2917",
+   "calculator": "Wells' Criteria for Pulmonary Embolism",
+   "sequences": 565,
+   "shared": 565,
+   "share": 1.0,
+   "test_rows": [
+    "818",
+    "849"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "2984",
+   "calculator": "Wells' Criteria for Pulmonary Embolism",
+   "sequences": 418,
+   "shared": 418,
+   "share": 1.0,
+   "test_rows": [
+    "393"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "3126",
+   "calculator": "Wells' Criteria for Pulmonary Embolism",
+   "sequences": 614,
+   "shared": 614,
+   "share": 1.0,
+   "test_rows": [
+    "276"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "3132",
+   "calculator": "Wells' Criteria for Pulmonary Embolism",
+   "sequences": 88,
+   "shared": 88,
+   "share": 1.0,
+   "test_rows": [
+    "640"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "4173",
+   "calculator": "HEART Score for Major Cardiac Events",
+   "sequences": 196,
+   "shared": 196,
+   "share": 1.0,
+   "test_rows": [
+    "53"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "4198",
+   "calculator": "HEART Score for Major Cardiac Events",
+   "sequences": 353,
+   "shared": 353,
+   "share": 1.0,
+   "test_rows": [
+    "50"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "4199",
+   "calculator": "HEART Score for Major Cardiac Events",
+   "sequences": 444,
+   "shared": 444,
+   "share": 1.0,
+   "test_rows": [
+    "480"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "4202",
+   "calculator": "HEART Score for Major Cardiac Events",
+   "sequences": 598,
+   "shared": 598,
+   "share": 1.0,
+   "test_rows": [
+    "801"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6409",
+   "calculator": "CURB-65 Score for Pneumonia Severity",
+   "sequences": 198,
+   "shared": 198,
+   "share": 1.0,
+   "test_rows": [
+    "790",
+    "862"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6421",
+   "calculator": "CURB-65 Score for Pneumonia Severity",
+   "sequences": 952,
+   "shared": 936,
+   "share": 0.9831932773109243,
+   "test_rows": [
+    "795"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6433",
+   "calculator": "CURB-65 Score for Pneumonia Severity",
+   "sequences": 405,
+   "shared": 393,
+   "share": 0.9703703703703703,
+   "test_rows": [
+    "823"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6440",
+   "calculator": "CURB-65 Score for Pneumonia Severity",
+   "sequences": 838,
+   "shared": 808,
+   "share": 0.964200477326969,
+   "test_rows": [
+    "435"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6444",
+   "calculator": "CURB-65 Score for Pneumonia Severity",
+   "sequences": 347,
+   "shared": 347,
+   "share": 1.0,
+   "test_rows": [
+    "422"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6446",
+   "calculator": "CURB-65 Score for Pneumonia Severity",
+   "sequences": 185,
+   "shared": 46,
+   "share": 0.24864864864864866,
+   "test_rows": [
+    "524"
+   ],
+   "prefix_match": false
+  },
+  {
+   "row": "6448",
+   "calculator": "CURB-65 Score for Pneumonia Severity",
+   "sequences": 573,
+   "shared": 573,
+   "share": 1.0,
+   "test_rows": [
+    "433",
+    "809"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6468",
+   "calculator": "CURB-65 Score for Pneumonia Severity",
+   "sequences": 188,
+   "shared": 176,
+   "share": 0.9361702127659575,
+   "test_rows": [
+    "371"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6505",
+   "calculator": "PERC Rule for Pulmonary Embolism",
+   "sequences": 614,
+   "shared": 614,
+   "share": 1.0,
+   "test_rows": [
+    "276"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6553",
+   "calculator": "PERC Rule for Pulmonary Embolism",
+   "sequences": 531,
+   "shared": 531,
+   "share": 1.0,
+   "test_rows": [
+    "505"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6578",
+   "calculator": "PERC Rule for Pulmonary Embolism",
+   "sequences": 696,
+   "shared": 696,
+   "share": 1.0,
+   "test_rows": [
+    "65"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6626",
+   "calculator": "SIRS Criteria",
+   "sequences": 738,
+   "shared": 738,
+   "share": 1.0,
+   "test_rows": [
+    "560"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6642",
+   "calculator": "SIRS Criteria",
+   "sequences": 591,
+   "shared": 577,
+   "share": 0.9763113367174281,
+   "test_rows": [
+    "313"
+   ],
+   "prefix_match": false
+  },
+  {
+   "row": "6658",
+   "calculator": "SIRS Criteria",
+   "sequences": 188,
+   "shared": 176,
+   "share": 0.9361702127659575,
+   "test_rows": [
+    "371"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6686",
+   "calculator": "SIRS Criteria",
+   "sequences": 621,
+   "shared": 621,
+   "share": 1.0,
+   "test_rows": [
+    "231"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6694",
+   "calculator": "SIRS Criteria",
+   "sequences": 439,
+   "shared": 439,
+   "share": 1.0,
+   "test_rows": [
+    "414"
+   ],
+   "prefix_match": true
+  },
+  {
+   "row": "6698",
+   "calculator": "SIRS Criteria",
+   "sequences": 700,
+   "shared": 700,
+   "share": 1.0,
+   "test_rows": [
+    "438"
+   ],
+   "prefix_match": true
+  }
+ ]
+}

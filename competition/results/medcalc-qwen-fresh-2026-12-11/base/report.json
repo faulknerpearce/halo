@@ -1,0 +1,111 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "settings": {
+    "engine": "vllm",
+    "test_file": "nsk7153/MedCalc-Bench-Verified/test_data.csv",
+    "test_sha256": "9d296b09668d945d7c4ad8136032e984a3a3b8b0a7b046eb0f9f787331d9d97d",
+    "item_seed": 20261212,
+    "fresh": true,
+    "items": 150,
+    "max_tokens": 4096,
+    "caps": [
+      2048,
+      3072,
+      4096
+    ],
+    "thinking": false,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "presence_penalty": 1.5
+    }
+  },
+  "seeds": {
+    "1": {
+      "items": 150,
+      "replies": 150,
+      "capped": 35,
+      "mean_tokens": 2009.5,
+      "grades": {
+        "no_answer": 33,
+        "wrong": 45,
+        "right": 72
+      },
+      "accuracy": 0.48,
+      "accuracy_by_cap": {
+        "2048": 0.4333,
+        "3072": 0.4667,
+        "4096": 0.48
+      },
+      "right_tokens": {
+        "median": 765.0,
+        "p90": 2040
+      }
+    },
+    "2": {
+      "items": 150,
+      "replies": 150,
+      "capped": 34,
+      "mean_tokens": 2025.7,
+      "grades": {
+        "no_answer": 27,
+        "wrong": 45,
+        "right": 78
+      },
+      "accuracy": 0.52,
+      "accuracy_by_cap": {
+        "2048": 0.4467,
+        "3072": 0.4867,
+        "4096": 0.52
+      },
+      "right_tokens": {
+        "median": 906.0,
+        "p90": 2847
+      }
+    },
+    "3": {
+      "items": 150,
+      "replies": 150,
+      "capped": 34,
+      "mean_tokens": 2037.4,
+      "grades": {
+        "no_answer": 30,
+        "wrong": 48,
+        "right": 72
+      },
+      "accuracy": 0.48,
+      "accuracy_by_cap": {
+        "2048": 0.4067,
+        "3072": 0.46,
+        "4096": 0.48
+      },
+      "right_tokens": {
+        "median": 829.0,
+        "p90": 2452
+      }
+    }
+  },
+  "headline": {
+    "accuracy": 0.4933,
+    "spread": 0.04,
+    "by_cap": {
+      "2048": {
+        "accuracy": 0.4289,
+        "spread": 0.04
+      },
+      "3072": {
+        "accuracy": 0.4711,
+        "spread": 0.0267
+      },
+      "4096": {
+        "accuracy": 0.4933,
+        "spread": 0.04
+      }
+    },
+    "right_tokens": {
+      "median": 831.5,
+      "p90": 2359
+    }
+  }
+}
