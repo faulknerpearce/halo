@@ -110,11 +110,11 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "aseryx-halo/qwen3.5-9b-medcalc"        # (placeholder name until the adapter is published) HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "aseryx-halo/qwen3.5-9b-medcalc"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "examples/sft/qwen3_5/qwen3.5-9b-medcalc-nothink-lora.yaml"            # path of the Halo config you trained with
   command: "python scripts/training/sft.py examples/sft/qwen3_5/qwen3.5-9b-medcalc-nothink-lora.yaml --report_to=none"           # the training command you ran. Its seed goes in result.seed.
-  dataset: "aseryx-halo/medcalc-explanations-replay"           # (placeholder name until the rows are published) where your FULL training dataset is, on HuggingFace
+  dataset: "aseryx-halo/medcalc-explanations-replay"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "scripts/before_training/medcalc and scripts/before_training/replay"      # path of the code that generated it
   generated_with: ["vLLM on Modal: Qwen/Qwen3.5-9B"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "python -m scripts.environments.inference.medcalc_eval --model <model> --out_dir <out_dir> --caps 2048 3072 4096"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
@@ -129,7 +129,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "Modal ran every job: training and evals on B200 GPUs, and tests and row building in CPU containers, all in one team workspace, $63.54 billed through 18:34 UTC on 2026-12-11."          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  url: "https://huggingface.co/spaces/aseryx-halo/qwen3.5-9b-medcalc-writeup"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -158,7 +158,7 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: ["Qwen/Qwen3.5-9B", "nsk7153/MedCalc-Bench-Verified", "OpenAssistant/oasst2 (Apache-2.0)", "openai/gsm8k (MIT)", "NousResearch/hermes-function-calling-v1 (Apache-2.0)"]       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/aseryx-halo/qwen3.5-9b-medcalc-writeup"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and

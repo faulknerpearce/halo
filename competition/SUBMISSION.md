@@ -30,7 +30,7 @@ Accuracy on 150 held-out MedCalc-Bench Verified risk and diagnosis notes, fracti
 python scripts/training/sft.py examples/sft/qwen3_5/qwen3.5-9b-medcalc-nothink-lora.yaml --report_to=none
 ```
 
-One GPU, measured on a B200, about 13 minutes. The recipe loads its 3,590 training rows from the dataset repository named in `finetune.dataset`, a placeholder name until the rows are published.
+One GPU, measured on a B200, about 13 minutes. The recipe loads its 3,590 training rows from the dataset repository named in `finetune.dataset`.
 
 The eval command scores a model, the adapter or the base model, over 3 seeds:
 
