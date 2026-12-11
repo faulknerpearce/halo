@@ -10,6 +10,7 @@ qwen-medcalc/<run>/<set>; the eval reports come back to ``--out-dir``/<run>/<set
     modal run scripts/training/modal/qwen_medcalc.py --method grpo --rows <groups.jsonl> --set-name groups
     modal run scripts/training/modal/qwen_medcalc.py --rows <rows.jsonl> --set-name explain --loss-rows r1=<rows.jsonl>
     modal run scripts/training/modal/qwen_medcalc.py --rows <rows.jsonl>,<replay rows.jsonl> --set-name explain-replay
+    modal run scripts/training/modal/qwen_medcalc.py --run <run> --set-name explain-replay --epochs 2
 """
 
 import io
@@ -60,8 +61,9 @@ CAPS = (2048, 3072, 4096)
 SEEDS = (1, 2, 3)
 # The training container's extra time when it scores the base model's reply loss first: one load and a forward per row.
 LOSS_CHECK_MINUTES = 5
-# The eval container's timeout: one load and 3 seeds of 150 replies per model scored, plus its own start.
-EVAL_MINUTES_PER_MODEL = 4
+# The eval container's timeout: one load and 3 seeds of 150 replies per model scored (7 minutes measured for an adapter
+# at the 4,096 cap), plus its own start.
+EVAL_MINUTES_PER_MODEL = 9
 EVAL_MINUTES_START = 3
 IGNORE = [".git", ".env", "**/.env", ".ruff_cache", "**/__pycache__", "**/.venv", "**/*.pyc"]
 ENV = {
@@ -217,28 +219,10 @@ def evaluate(run: str, set_name: str, epochs: list[int] | None, base: bool) -> b
     return buffer.getvalue()
 
 
-@app.local_entrypoint()
-def main(
-    rows: str,
-    set_name: str,
-    out_dir: str = "runs",
-    base: bool = False,
-    epochs: str = "all",
-    method: str = "sft",
-    loss_rows: str = "",
-    seed: str = "",
-    train_minutes: int = 0,
+def _train(
+    rows: str, run: str, set_name: str, method: str, loss_rows: str, seed: str, train_minutes: int, out_dir: str
 ) -> None:
-    """``rows`` is a comma list of rows files, joined in order into the one set the run trains. ``epochs`` is ``all``
-    or a comma list of epoch numbers (1-based) whose adapters the eval scores. ``loss_rows`` is a comma list of
-    name=path row sets whose replies the base model's loss is scored on, with the trained set's, before training.
-    ``seed`` replaces the recipe's training seed, and ``train_minutes``, when set, the method's training timeout, for a
-    set larger than the method's default fits. A training run stopped by its timeout still has its finished epochs
-    scored."""
-    if method not in METHODS:
-        raise ValueError(f"--method {method!r} is not one of {sorted(METHODS)}")
-    run = f"qwen-{datetime.now(UTC):%Y%m%dT%H%M%SZ}"
-    sys.stdout.write(f"QWEN run {run}; it lands on halo-runs under qwen-medcalc/{run}/{set_name}\n")
+    """Trains the new run ``run`` on ``rows``; a run stopped by its timeout keeps the epochs it saved for the eval."""
     loss_sets = {
         name: Path(path).expanduser().read_bytes()
         for name, path in (spec.split("=", 1) for spec in loss_rows.split(",") if spec)
@@ -260,6 +244,37 @@ def main(
                 sys.stdout.write(f"QWEN loss {name}: {scores['overall']['mean_loss']:.4f}\n")
     except Exception as error:  # noqa: BLE001  # a stopped run still scores the epochs it saved
         sys.stdout.write(f"QWEN training stopped: {error!r}; scoring the epochs it saved\n")
+
+
+@app.local_entrypoint()
+def main(
+    set_name: str,
+    rows: str = "",
+    run: str = "",
+    out_dir: str = "runs",
+    base: bool = False,
+    epochs: str = "all",
+    method: str = "sft",
+    loss_rows: str = "",
+    seed: str = "",
+    train_minutes: int = 0,
+) -> None:
+    """``rows`` is a comma list of rows files, joined in order into the one set a new run trains; ``run`` instead names
+    a finished run on the volume whose saved adapters are scored with no training. ``epochs`` is ``all`` or a comma
+    list of epoch numbers (1-based) whose adapters the eval scores. ``loss_rows`` is a comma list of name=path row sets
+    whose replies the base model's loss is scored on, with the trained set's, before training. ``seed`` replaces the
+    recipe's training seed, and ``train_minutes``, when set, the method's training timeout, for a set larger than the
+    method's default fits. A training run stopped by its timeout still has its finished epochs scored."""
+    if method not in METHODS:
+        raise ValueError(f"--method {method!r} is not one of {sorted(METHODS)}")
+    if bool(rows) == bool(run):
+        raise ValueError("give --rows to train a new run or --run to score a finished one, not both")
+    if run:
+        sys.stdout.write(f"QWEN scoring run {run} under qwen-medcalc/{run}/{set_name}, no training\n")
+    else:
+        run = f"qwen-{datetime.now(UTC):%Y%m%dT%H%M%SZ}"
+        sys.stdout.write(f"QWEN run {run}; it lands on halo-runs under qwen-medcalc/{run}/{set_name}\n")
+        _train(rows, run, set_name, method, loss_rows, seed, train_minutes, out_dir)
     chosen = None if epochs == "all" else [int(epoch) for epoch in epochs.split(",")]
     models = (METHODS[method].epochs if chosen is None else len(chosen)) + base
     scorer = evaluate.with_options(timeout=(EVAL_MINUTES_START + EVAL_MINUTES_PER_MODEL * models) * 60)
