@@ -28,13 +28,13 @@ track: "ft-hf"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: ["modal"]
+partner_tracks: ["modal", "nebius"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Explanation SFT with replay rows: Qwen3.5-9B answers more MedCalc risk and diagnosis notes right and keeps its general skills"
+title: "Teacher-reply SFT with replay rows: Qwen3.5-9B answers more MedCalc risk and diagnosis notes right and keeps its general skills"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "LoRA SFT of Qwen3.5-9B with thinking off on 3,590 rows: 2,090 MedCalc-Bench Verified rows whose reply is the worked explanation and the answer JSON, and 1,500 replay rows of the base model's own replies to general, maths and tool-call prompts, which keep its instruction following, reasoning and tool calls. The adapter is the second epoch's. Accuracy on 150 held-out risk and diagnosis notes rises from 0.487 to 0.538 and on 150 further notes from 0.493 to 0.562; none of IFEval, GSM8K, GPQA Diamond and BFCL drops past its allowance. Code: scripts/before_training/medcalc, scripts/before_training/replay, scripts/environments/inference."
+description: "LoRA SFT of Qwen3.5-9B with thinking off on 5,055 rows: 3,555 MedCalc-Bench Verified rows on 2,090 training notes, and 1,500 replay rows of the base model's own replies to general, maths and tool-call prompts, which keep its instruction following, reasoning and tool calls. 1,969 MedCalc rows are replies of DeepSeek-V4.1-Flash (MIT, thinking off) kept only when their answer is right, 1,354 are such replies written with the reference answer and explanation in the prompt, with APACHE II and Glasgow-Blatchford answered table first, and 232 are the dataset's worked explanations. The adapter is the second epoch's, and the LoRA also covers the Gated DeltaNet projections. Accuracy on 150 held-out risk and diagnosis notes rises from 0.487 to 0.618 and on 150 further notes, over six sampling seeds, from 0.498 to 0.660; none of IFEval, GSM8K, GPQA Diamond and BFCL drops past its allowance. Code: scripts/before_training/medcalc, scripts/before_training/replay, scripts/environments/inference."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -59,7 +59,7 @@ run:
   config: "examples/sft/qwen3_5/qwen3.5-9b-medcalc-nothink-lora.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "B200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 13     # how long the command takes on that hardware
+  minutes: 19     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -72,21 +72,21 @@ result:
   metric: "accuracy on 150 held-out MedCalc-Bench Verified risk and diagnosis notes"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "fraction right"
   baseline: 0.487    # headline number WITHOUT your change (base commit, or the base model)
-  value: 0.538       # the same WITH it
+  value: 0.618       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "Qwen3.5-9B with thinking off; temperature 1.0, top-p 0.95, top-k 20, presence penalty 1.5; replies cut at 4,096 tokens; sampling seeds 1 to 3; one B200 on Modal in the vLLM image public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0; the adapter is loaded on the base model with vLLM LoRA support; training seed 42"    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "Qwen3.5-9B with thinking off; temperature 1.0, top-p 0.95, top-k 20, presence penalty 1.5; replies cut at 4,096 tokens; sampling seeds 1 to 3 (1 to 6 on the further notes); one B200 on Modal in the vLLM image public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0; the adapter is loaded on the base model with vLLM LoRA support; training seed 42"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-    - {label: "MedCalc, 150 further notes outside the pinned draw, cap 2048", baseline: 0.429, value: 0.520}
-    - {label: "MedCalc, 150 further notes outside the pinned draw, cap 4096", baseline: 0.493, value: 0.562}
-    - {label: "Gate F IFEval, prompt-level strict, 200 items (allowed drop 5.0)", baseline: 81.50, value: 79.67}
-    - {label: "Gate F GSM8K, exact match, 200 items (allowed drop 8.0)", baseline: 84.50, value: 85.33}
-    - {label: "Gate F GPQA Diamond, 198 items (allowed drop 3.02)", baseline: 60.61, value: 59.26}
-    - {label: "Gate F BFCL simple and multiple, 200 items (allowed drop 3.0)", baseline: 91.67, value: 92.50}
+    - {label: "MedCalc, 150 further notes outside the pinned draw, cap 2048", baseline: 0.431, value: 0.659}
+    - {label: "MedCalc, 150 further notes outside the pinned draw, cap 4096", baseline: 0.498, value: 0.660}
+    - {label: "Gate F IFEval, prompt-level strict, 200 items (allowed drop 5.0)", baseline: 82.00, value: 79.33}
+    - {label: "Gate F GSM8K, exact match, 200 items (allowed drop 5.0)", baseline: 84.33, value: 83.33}
+    - {label: "Gate F GPQA Diamond, 198 items (allowed drop 3.0)", baseline: 61.28, value: 67.17}
+    - {label: "Gate F BFCL simple and multiple, 200 items (allowed drop 3.0)", baseline: 91.67, value: 91.67}
     # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
@@ -116,7 +116,7 @@ finetune:
   command: "python scripts/training/sft.py examples/sft/qwen3_5/qwen3.5-9b-medcalc-nothink-lora.yaml --report_to=none"           # the training command you ran. Its seed goes in result.seed.
   dataset: "aseryx-halo/medcalc-explanations-replay"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "scripts/before_training/medcalc and scripts/before_training/replay"      # path of the code that generated it
-  generated_with: ["vLLM on Modal: Qwen/Qwen3.5-9B"]    # models that generated the data, each as "<service>: <model>"
+  generated_with: ["vLLM on Modal: Qwen/Qwen3.5-9B", "Nebius Token Factory: deepseek-ai/DeepSeek-V4.1-Flash-1017"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "python -m scripts.environments.inference.medcalc_eval --model <model> --out_dir <out_dir> --caps 2048 3072 4096"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "nsk7153/MedCalc-Bench-Verified, test_data.csv (SHA-256 9d296b09668d945d7c4ad8136032e984a3a3b8b0a7b046eb0f9f787331d9d97d)"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: "https://x.com/FaulknerPearce/status/2131540414692028725"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
@@ -128,7 +128,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal ran every job: training and evals on B200 GPUs, and tests and row building in CPU containers, all in one team workspace, $64.65 billed through 00:00 UTC on 2026-12-12, by the Modal billing report."          # which partner platforms you used, and for what
+  used: "Modal ran every training and eval job on B200 GPUs, and tests and row building in CPU containers, all in one team workspace: $64.65 billed through 00:00 UTC on 2026-12-12 by the Modal billing report, and $32.75 for the retrain job after it (candidates A to G, their evals, Gate F and the second seed), by the run ledger. Nebius Token Factory served the teacher model DeepSeek-V4.1-Flash-1017 that wrote the MedCalc replies, on its credit."          # which partner platforms you used, and for what
   url: "https://huggingface.co/spaces/aseryx-halo/qwen3.5-9b-medcalc-writeup"           # where to look at what you built, for example a demo
   video: ""
 
@@ -157,7 +157,7 @@ final_review: true
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: ["Qwen/Qwen3.5-9B", "nsk7153/MedCalc-Bench-Verified", "OpenAssistant/oasst2 (Apache-2.0)", "openai/gsm8k (MIT)", "NousResearch/hermes-function-calling-v1 (Apache-2.0)"]       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["Qwen/Qwen3.5-9B", "nsk7153/MedCalc-Bench-Verified", "OpenAssistant/oasst2 (Apache-2.0)", "openai/gsm8k (MIT)", "NousResearch/hermes-function-calling-v1 (Apache-2.0)", "deepseek-ai/DeepSeek-V4.1-Flash-1017 (MIT)"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: "https://huggingface.co/spaces/aseryx-halo/qwen3.5-9b-medcalc-writeup"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
@@ -165,8 +165,8 @@ writeup: "https://huggingface.co/spaces/aseryx-halo/qwen3.5-9b-medcalc-writeup" 
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "Claude Opus 5.5"}, {name: "Claude Code", model: "Claude Sonnet 5.5"}]  # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Agent session logs are not submitted because the sessions also covered proprietary work outside this entry. A rehearsal rerun from the public branch with no token scored 0.511, 0.540 and 0.540 at 2,048, 3,072 and 4,096 tokens, within one reply in 450 of the reported 0.513, 0.538 and 0.538; vLLM batching is not bit-exact."  # free form: anything else the judges should know
-limitations: "The gain is measured on held-out notes of one public set (150 pinned, 150 further), at 0.538 against 0.487 and 0.562 against 0.493. On the further notes the 95% bootstrap interval of the difference over items is -0.007 to +0.147 (10,000 resamples, bootstrap seed 20261211; McNemar exact p 0.027), and the adapter was trained under one seed. On GPQA Diamond the 95% interval of the drop reaches 5.2 points, past its 3.0 allowance, so a drop of that size is not excluded by 198 items. Scaling the adapter's update back toward the base model, by 0.75 or 0.50, did not beat it on the pinned notes (results/medcalc-adapter-scale-2026-12-11). Not run on a laptop."     # free form: where it does not help, what it costs, what you did not test
+notes: "Agent session logs are not submitted because the sessions also covered proprietary work outside this entry. The first submission, 3,590 rows, scored 0.538 on the pinned notes at 4,096 tokens; the folder results/medcalc-base-mix-2026-12-12 holds the registration and the results of every retrain, A to G. vLLM batching is not bit-exact."  # free form: anything else the judges should know
+limitations: "The gain is measured on held-out notes of one public set (150 pinned, 150 further), at 0.618 against 0.487 and 0.660 against 0.498, the further notes over six sampling seeds. The design of the final rows was set after the result of the previous candidate on the same further notes, so those scores are not a test on unseen data. The checks that do not use them are a second training seed, which scored 0.611 on the pinned notes at 4,096 tokens, and the four general benchmarks. The 95% bootstrap interval of the gain over the base model, over items, is +11.0 to +21.7 points on the further notes at 4,096 tokens. The largest gap below the first submission on the further notes is SIRS, 10.0 points. The 60 diagnosis notes are too few to show a gain (+4.7, -4.2 to +13.9). Not run on a laptop."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
