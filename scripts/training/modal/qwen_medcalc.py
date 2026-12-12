@@ -135,9 +135,10 @@ def _saved_adapters(train_dir: Path) -> list[Path]:
 
 @app.function(image=train_image, gpu="B200", volumes={VOLUME_ROOT: volume})
 def train(
-    rows: bytes, run: str, set_name: str, method: str, loss_sets: dict[str, bytes], seed: int | None
+    rows: bytes, run: str, set_name: str, method: str, loss_sets: dict[str, bytes], seed: int | None, lora_targets: str
 ) -> bytes | None:
-    """Trains ``method``'s recipe on ``rows``, under ``seed`` in place of the recipe's when given; each epoch's adapter
+    """Trains ``method``'s recipe on ``rows``, under ``seed`` and ``lora_targets`` (a regex over module names) in place
+    of the recipe's when given; each epoch's adapter
     lands on the volume as it is saved. With
     ``loss_sets`` (name to rows), the base model's loss on their replies and on ``rows``' is scored first and its report
     returned; a failed check is logged and training goes on, since the check informs the run and gates nothing."""
@@ -179,6 +180,8 @@ def train(
     config["output_dir"] = str(out_dir / "train")
     if seed is not None:
         config["seed"] = seed
+    if lora_targets:
+        config["lora_target_modules"] = lora_targets
     (out_dir / "recipe.yaml").write_text(yaml.safe_dump(config, sort_keys=False))
     _run(["python", METHODS[method].script, str(out_dir / "recipe.yaml")], out_dir / "train.log")
     return loss_report
@@ -220,7 +223,15 @@ def evaluate(run: str, set_name: str, epochs: list[int] | None, base: bool) -> b
 
 
 def _train(
-    rows: str, run: str, set_name: str, method: str, loss_rows: str, seed: str, train_minutes: int, out_dir: str
+    rows: str,
+    run: str,
+    set_name: str,
+    method: str,
+    loss_rows: str,
+    seed: str,
+    train_minutes: int,
+    out_dir: str,
+    lora_targets: str,
 ) -> None:
     """Trains the new run ``run`` on ``rows``; a run stopped by its timeout keeps the epochs it saved for the eval."""
     loss_sets = {
@@ -236,6 +247,7 @@ def _train(
             method,
             loss_sets,
             int(seed) if seed else None,
+            lora_targets,
         )
         if loss_report is not None:
             Path(out_dir, run).mkdir(parents=True, exist_ok=True)
@@ -258,13 +270,14 @@ def main(
     loss_rows: str = "",
     seed: str = "",
     train_minutes: int = 0,
+    lora_targets: str = "",
 ) -> None:
     """``rows`` is a comma list of rows files, joined in order into the one set a new run trains; ``run`` instead names
     a finished run on the volume whose saved adapters are scored with no training. ``epochs`` is ``all`` or a comma
     list of epoch numbers (1-based) whose adapters the eval scores. ``loss_rows`` is a comma list of name=path row sets
     whose replies the base model's loss is scored on, with the trained set's, before training. ``seed`` replaces the
     recipe's training seed, and ``train_minutes``, when set, the method's training timeout, for a set larger than the
-    method's default fits. A training run stopped by its timeout still has its finished epochs scored."""
+    method's default fits. ``lora_targets`` replaces the recipe's LoRA target regex. A training run stopped by its timeout still has its finished epochs scored."""
     if method not in METHODS:
         raise ValueError(f"--method {method!r} is not one of {sorted(METHODS)}")
     if bool(rows) == bool(run):
@@ -274,7 +287,7 @@ def main(
     else:
         run = f"qwen-{datetime.now(UTC):%Y%m%dT%H%M%SZ}"
         sys.stdout.write(f"QWEN run {run}; it lands on halo-runs under qwen-medcalc/{run}/{set_name}\n")
-        _train(rows, run, set_name, method, loss_rows, seed, train_minutes, out_dir)
+        _train(rows, run, set_name, method, loss_rows, seed, train_minutes, out_dir, lora_targets)
     chosen = None if epochs == "all" else [int(epoch) for epoch in epochs.split(",")]
     models = (METHODS[method].epochs if chosen is None else len(chosen)) + base
     scorer = evaluate.with_options(timeout=(EVAL_MINUTES_START + EVAL_MINUTES_PER_MODEL * models) * 60)

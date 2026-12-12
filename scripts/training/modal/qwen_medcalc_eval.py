@@ -7,6 +7,8 @@ command on a CPU container with a fixed reply and checks that every adapter path
 
     modal run scripts/training/modal/qwen_medcalc_eval.py --name fresh --out-dir runs/fresh --fresh --item-seed 20261212 \\
         --models "replay=volume:qwen-medcalc/qwen-20261211T055251Z/explain-replay/train/checkpoint-304 base=Qwen/Qwen3.5-9B" --minutes 20
+    modal run scripts/training/modal/qwen_medcalc_eval.py --name fresh-seeds --fresh --item-seed 20261212 --seeds 4,5,6 \\
+        --models "replay=volume:<adapter folder> base=Qwen/Qwen3.5-9B" --minutes 25
     modal run scripts/training/modal/qwen_medcalc_eval.py --dry-run --fresh --models "replay=volume:<adapter folder>"
 
 A model is ``<label>=<Hub id>`` or ``<label>=volume:<path under halo-runs>``.
@@ -139,9 +141,12 @@ def main(
     out_dir: str = "runs/qwen-medcalc-eval",
     item_seed: int = 0,
     fresh: bool = False,
+    seeds: str = "",
     minutes: float = DEFAULT_MINUTES,
     dry_run: bool = False,
 ) -> None:
+    """``seeds`` is a comma list of sampling seeds, 1,2,3 when empty."""
+    sampling_seeds = tuple(int(seed) for seed in seeds.split(",")) if seeds else SEEDS
     run = f"{name}-{datetime.now(UTC):%Y%m%dT%H%M%SZ}"
     args = [
         "--thinking",
@@ -151,7 +156,7 @@ def main(
         "--caps",
         *map(str, CAPS),
         "--seeds",
-        *map(str, SEEDS),
+        *map(str, sampling_seeds),
     ]
     if item_seed:
         args += ["--item_seed", str(item_seed)]
