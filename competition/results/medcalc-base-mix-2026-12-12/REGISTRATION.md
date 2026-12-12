@@ -133,15 +133,14 @@ filter, up to 2 replies per note, no teacher rows for PERC, the replay and base-
 - The winner is the candidate with the highest accuracy on those notes. A candidate is excluded if its median visible reply is over 2 times
   the median of the explanation rows (394 words, so over 788 words) or if its licence does not allow training on its outputs and publishing
   them; a tie goes to the cheaper model. The Kimi K3 and K3.1-Pro licences are MIT-style with duties only above 20 million dollars of
-  model-as-a-service revenue or 100 million monthly users, which do not apply; DeepSeek's is MIT. The Nebius terms on Output are in
-  [LESSONS_APPLIED.md](LESSONS_APPLIED.md).
+  model-as-a-service revenue or 100 million monthly users, which do not apply; DeepSeek's is MIT.
 - The results are reported beside base 9B, the off-mode DeepSeek-V4.1-Flash probe, and the Qwen3.5-27B and 35B-A3B probes: accuracy, median
   visible length, replies cut at the cap, and the share of replies that correct themselves.
 - `generated_with` names `Nebius Token Factory: <the winner's id>`; the full generation (2,090 notes, 2 replies each) runs only after the
   winner is reported.
 ## Addendum A2, written before any candidate is scored
 
-Two rules from the lessons the registration did not yet cover ([LESSONS_APPLIED.md](LESSONS_APPLIED.md), "Not applied").
+Two rules from the lessons the registration did not yet cover.
 
 - Style look: before the pinned score of a candidate counts, 20 of its replies (the first reply of each of 20 pinned items, drawn by item id) are read for
   loops, self-correction and length drift, and the finding is written in the run's README. A candidate whose replies loop or drift is not chosen,

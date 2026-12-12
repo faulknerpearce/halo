@@ -2,20 +2,20 @@
 
 Results of the candidates registered in [REGISTRATION.md](REGISTRATION.md), read from the saved replies. Pinned means the 150 notes of
 item seed 20261210, fresh the 150 notes outside that draw, item seed 20261212. Both use sampling seeds 1, 2 and 3 unless a section says otherwise (the held-out runs of addendum A10 use 4, 5 and 6), thinking off,
-and the reply caps of 2,048, 3,072 and 4,096 tokens. "Submission" is the replay run on the fork, 3,590 rows, checkpoint-304. A calculator cell is the
-mean over its 10 notes, 30 replies. The submission is on the fork. Candidate G passes every swap rule; whether it replaces the submission is Austin's decision.
+and the reply caps of 2,048, 3,072 and 4,096 tokens. "Submission" is the first submission, the replay run on the fork, 3,590 rows, checkpoint-304. A calculator cell is the
+mean over its 10 notes, 30 replies. Candidate G passes every swap rule and is the entry: Austin approved the swap, the Hub holds G's adapter (revision `fc38e31b`) and rows (revision `94fad317`). Bootstrap intervals are over notes, 10,000 resamples. The pinned-note intervals of G and of its second seed and the gain table use `compare` of `paired_stats.py` at seed 0. The fresh-note intervals of G use resampling with `random.choices` at seed 0, so one comparison can differ by a tenth of a point between the two. The label-damage test uses `compare` at seed 20261211.
 
 ## Candidates
 
 | Candidate | Rows | Adapter | Training | Cost (Modal) |
 |---|---|---|---|---|
 | A | The submission's 3,590 rows plus 1,005 base-mix replies, 4,595 rows | original | 920.7 s | $3.02 |
-| B | The replay rows and MedCalc replies from DeepSeek-V4.1-Flash-1017, thinking off (A4), 4,482 rows | original | 770.9 s | $2.60 |
+| B | The replay rows and MedCalc replies from DeepSeek-V4.1-Flash-1017, thinking off (A4), 4,482 rows | original | 770.9 s | $2.63 |
 | C | B's rows | wide (adds the Gated DeltaNet projections) | 979 s | $3.12 |
 | D | B's rows plus gated hint rows, addenda A5 to A8, 4,979 rows | wide | 819.6 s, 1.20 times the submitted run's 685.5 s | $2.50 with the pinned eval, $0.42 for the fresh eval, $0.62 for the fresh eval with seeds 4 to 6 |
 | E | D's rows with every APACHE II note back on the submission's dataset explanation, addendum A10, 4,952 rows | wide | 831.6 s, 1.21 times | $2.69 with the pinned eval, $1.41 for the fresh eval with seeds 4 to 6 (E, submission and base in one run) |
 | F | E's rows with the 74 APACHE II notes on table-first hint rows, addenda A11 and A12, 5,024 rows | wide | 839.9 s, 1.23 times | $2.81 with the pinned eval, $0.67 for the fresh eval with six seeds, $1.24 for Gate F run on F alone |
-| G | F's rows with the 78 GBS notes on table-first hint rows, addendum A13, 5,055 rows | wide | 1,058 s, 1.54 times | $3.17 with the pinned eval, $0.53 for the fresh eval with six seeds, $0.92 for Gate F run on G alone, $2.97 for the seed 43 run with its pinned eval |
+| G | F's rows with the 78 GBS notes on table-first hint rows, addendum A13, 5,055 rows | wide | 1,058 s, 1.54 times | $3.17 with the pinned eval, $0.55 for the fresh eval with six seeds, $0.94 for Gate F run on G alone, $3.04 for the seed 43 run with its pinned eval |
 
 ## Pinned, 4,096 tokens (per calculator), and the totals
 
@@ -389,14 +389,14 @@ G was run on the fresh notes with seeds 1 to 6 in one run. The submission and th
 | All 15 (4,096) | 49.8 | 56.7 | 65.0 | 66.0 | +9.3 |
 | All 15 (2,048) | 43.1 | 52.8 | 64.9 | 65.9 | +13.1 |
 
-- G scores 0.660 at 4,096 tokens, with seeds 0.653, 0.653, 0.673, 0.653, 0.680 and 0.647 and no reply at the cap, and 0.659 at 2,048. The score bars of A11 hold: above the submission's 0.567 and 0.528, and 16.2 points above the base's 0.498, against the bar of 10.0 (item bootstrap +10.9 to +21.6).
+- G scores 0.660 at 4,096 tokens, with seeds 0.653, 0.653, 0.673, 0.653, 0.680 and 0.647 and no reply at the cap, and 0.659 at 2,048. The score bars of A11 hold: above the submission's 0.567 and 0.528, and 16.2 points above the base's 0.498, against the bar of 10.0 (item bootstrap with `random.choices`, seed 0: +10.9 to +21.6; the gain table below, drawn with `compare`, seed 0, gives +11.0 to +21.7).
 - Paired G minus submission is +9.3 points at 4,096 tokens, standard error 2.9, bootstrap +3.7 to +15.1. At 2,048 it is +13.1, standard error 2.9, bootstrap +7.6 to +18.9. G minus F is +1.0, standard error 1.8, bootstrap -2.6 to +4.7, 39 notes against 49 and p 0.60, which is no difference.
 - The collapse rule holds. The largest gap below the submission is SIRS, 10.0 points, against the 20 allowed. GBS is 8.3 points below, against 31.7 for F, and it is 58.3 on the fresh notes from 35.0.
   G scores 4, 6, 6, 6, 7 and 6 of 10 on GBS per seed. FeverPAIN, HAS-BLED and Caprini, the other calculators that were below the submission on the pinned notes, are 21.7 above, 21.7 above and 3.3 below.
 
 ### Gain over the base model
 
-G against the base model in the form of the submission's model card: the gain in points, the bootstrap 95% interval over notes, an exact McNemar test on the note-by-seed pairs, the pair test, and an exact sign test on each note's mean difference. The pinned notes have 3 seeds, the fresh notes 6 seeds for G and for the pooled base runs of A10. Both is the 300 notes.
+G against the base model in the form of the submission's model card: the gain in points, the bootstrap 95% interval over notes (10,000 resamples, `compare` of `paired_stats.py`, seed 0), an exact McNemar test on the note-by-seed pairs, the pair test, and an exact sign test on each note's mean difference. The pinned notes have 3 seeds, the fresh notes 6 seeds for G and for the pooled base runs of A10. Both is the 300 notes.
 
 | Notes | Cap | Gain | 95% interval | Pair test p | Note sign test p |
 |---|---|---|---|---|---|
