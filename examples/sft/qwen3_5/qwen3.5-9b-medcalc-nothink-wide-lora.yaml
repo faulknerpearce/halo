@@ -1,0 +1,58 @@
+# Qwen3.5-9B LoRA SFT on MedCalc rows and replay rows, written with thinking off, with the adapter also on the Gated
+# DeltaNet projections: one B200, text rows on the multimodal checkpoint. Every setting is that of
+# qwen3.5-9b-medcalc-nothink-lora.yaml except the output directory.
+# 5,055 rows. 3,555 are MedCalc rows: the screening's prompt over a patient note, then a reply whose `content` is a
+# teacher's worked reply or the dataset's worked explanation, a newline and the answer JSON, and whose `reasoning_content`
+# is empty. 1,500 are replay rows: a general, maths or function-calling prompt and the base model's own thinking-off
+# reply (300 rows offer `tools`).
+# The checkpoint's chat template renders such a reply as `<|im_start|>assistant\n<think>\n\n</think>\n\n{reply}<|im_end|>`,
+# and with `enable_thinking` false its generation prompt ends at the same `</think>\n\n`, so a row trains the text the
+# eval samples with thinking off.
+# Launch: python scripts/training/sft.py examples/sft/qwen3_5/qwen3.5-9b-medcalc-nothink-wide-lora.yaml --report_to=none
+
+# --- Model ---
+# The multimodal class loads (no text_only_model), so the adapter's keys address `language_model.layers` as they do on
+# the hub checkpoint a judge loads it onto.
+model_name_or_path: Qwen/Qwen3.5-9B
+pad_token: <|endoftext|>
+eos_token: <|im_end|>
+
+# --- LoRA (r=16, alpha 32, every layer's attention projections and MLP) ---
+# Three of every four layers are Gated DeltaNet layers (`linear_attn`): their `in_proj_qkv`, `in_proj_z` and `out_proj`
+# are adapted beside the full-attention layers' `self_attn` projections. `in_proj_a`, `in_proj_b`, `conv1d` and the norm
+# stay frozen. vLLM packs `in_proj_qkv` and `in_proj_z` into its `in_proj_qkvz` layer and takes the adapter's two
+# modules as they are.
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|linear_attn\.(in_proj_qkv|in_proj_z|out_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Dataset: the Hub repository of the 5,055 rows ---
+dataset:
+- aseryx-halo/medcalc-explanations-replay
+conversation_field: messages
+tools_field: tools
+assistant_message_template: "<|im_start|>assistant\n"
+dataset_num_proc: 16
+
+# --- Sequence ---
+packing: true
+max_length: 8192
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Optimizer & LR ---
+# The schedule of the thinking recipe (qwen3.5-9b-medcalc-risk-lora.yaml), so the two modes train alike.
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 2.0
+
+# --- Checkpointing (no eval split: the eval runs separately on the held-out test notes) ---
+# One save at the end of each epoch, so the eval scores both epochs from one run.
+output_dir: checkpoints/qwen3.5-9b-medcalc-nothink-wide-lora
+save_strategy: epoch
+save_total_limit: 2
+save_only_model: true
+logging_steps: 1

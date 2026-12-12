@@ -1,8 +1,9 @@
-# Qwen3.5-9B LoRA SFT on MedCalc explanations and replay rows, written with thinking off: one B200, text rows on the
+# Qwen3.5-9B LoRA SFT on MedCalc rows and replay rows, written with thinking off: one B200, text rows on the
 # multimodal checkpoint.
-# 3,590 rows. 2,090 are MedCalc rows: the screening's prompt over a patient note, then a reply whose `content` is the
-# dataset's worked explanation, a newline and the answer JSON, and whose `reasoning_content` is empty. 1,500 are replay
-# rows: a general, maths or function-calling prompt and the base model's own thinking-off reply (300 rows offer `tools`).
+# 5,055 rows. 3,555 are MedCalc rows: the screening's prompt over a patient note, then a reply whose `content` is a
+# teacher's worked reply or the dataset's worked explanation, a newline and the answer JSON, and whose `reasoning_content`
+# is empty. 1,500 are replay rows: a general, maths or function-calling prompt and the base model's own thinking-off
+# reply (300 rows offer `tools`).
 # The checkpoint's chat template renders such a reply as `<|im_start|>assistant\n<think>\n\n</think>\n\n{reply}<|im_end|>`,
 # and with `enable_thinking` false its generation prompt ends at the same `</think>\n\n`, so a row trains the text the
 # eval samples with thinking off.
@@ -15,14 +16,14 @@ model_name_or_path: Qwen/Qwen3.5-9B
 pad_token: <|endoftext|>
 eos_token: <|im_end|>
 
-# --- LoRA (r=16, alpha 32, the full-attention layers' projections and every layer's MLP) ---
-# The linear-attention layers' own projections stay frozen, so the adapter holds only modules every serving engine's
-# LoRA path adapts.
+# --- LoRA (r=16, alpha 32, every attention and MLP projection) ---
+# The full-attention layers' q, k, v and o projections, the linear-attention layers' in_proj_qkv, in_proj_z and out_proj,
+# and every layer's MLP: 200 matrices, 40.1M weights.
 use_peft: true
 lora_dropout: 0.0
-lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|linear_attn\.(in_proj_qkv|in_proj_z|out_proj)|mlp\.(gate_proj|up_proj|down_proj))'
 
-# --- Dataset: the Hub repository of the 3,590 rows ---
+# --- Dataset: the Hub repository of the 5,055 rows ---
 dataset:
 - aseryx-halo/medcalc-explanations-replay
 conversation_field: messages
