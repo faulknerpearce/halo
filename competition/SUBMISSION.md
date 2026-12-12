@@ -30,7 +30,7 @@ Accuracy on 150 held-out MedCalc-Bench Verified risk and diagnosis notes, fracti
 python scripts/training/sft.py examples/sft/qwen3_5/qwen3.5-9b-medcalc-nothink-lora.yaml --report_to=none
 ```
 
-One GPU, measured on a B200, about 19 minutes. The recipe loads its 5,055 training rows from the dataset repository named in `finetune.dataset`.
+One GPU, measured on a B200, about 18 minutes. The recipe loads its 5,055 training rows from the dataset repository named in `finetune.dataset`.
 
 The eval command scores a model, the adapter or the base model, over 3 seeds:
 
@@ -44,7 +44,7 @@ Qwen/Qwen3.5-9B, nsk7153/MedCalc-Bench-Verified, deepseek-ai/DeepSeek-V4.1-Flash
 
 ## Limits
 
-The gain is measured on held-out notes of one public set. The final rows were designed after the previous candidate's result on the further notes, so those scores are not a test on unseen data. A second training seed (0.611 on the pinned notes at 4,096 tokens) and the general benchmarks do not use them. On the further notes the 95% interval of the gain over the base model is +11.0 to +21.7 points at 4,096 tokens (bootstrap seed 20261211). The largest gap below the first submission is SIRS, 10.0 points. The 60 diagnosis notes are too few to show a gain. It was not run on a laptop.
+The gain is measured on held-out notes of one public set. The final rows were designed after the previous candidate's result on the further notes, so those scores are not a test on unseen data. A second training seed (0.611 on the pinned notes at 4,096 tokens) and the general benchmarks do not use them. On the further notes the 95% interval of the gain over the base model is +11.0 to +21.7 points at 4,096 tokens (bootstrap seed 0). The largest gap below the first submission is SIRS, 10.0 points. The 60 diagnosis notes are too few to show a gain. By their point values none of the four general benchmarks drops past its allowance; the 95% interval of the IFEval drop, 0.17 to 5.17 points against an allowance of 5.0, does not rule out a drop past it. It was not run on a laptop.
 
 ## Acknowledgment
 
